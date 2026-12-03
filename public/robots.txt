@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /checker
+
+Sitemap: https://hearts.downtownindependence.com/sitemap-index.xml

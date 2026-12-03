@@ -1,0 +1,79 @@
+---
+/*
+ * The frame around every page: the <head> with search engine and link
+ * preview tags, the fonts, and the skip link for keyboard users.
+ */
+import { getImage } from 'astro:assets';
+
+// The three fonts, served from this site (no Google calls). Latin letters only.
+import '@fontsource/kaushan-script/latin-400.css';
+import '@fontsource/league-gothic/latin-400.css';
+import '@fontsource/libre-franklin/latin-400.css';
+import '@fontsource/libre-franklin/latin-600.css';
+import '@fontsource/libre-franklin/latin-700.css';
+import '@fontsource/libre-franklin/latin-800.css';
+import '../styles/global.css';
+
+import { page, sharePhoto } from '../lib/content';
+import { IMAGES } from '../config/design';
+
+interface Props {
+  /** For Google and the browser tab. */
+  title: string;
+  /** For Google. */
+  description: string;
+  /** Keep this page out of search engines (the private checker page). */
+  noindex?: boolean;
+  /** Structured data for search engines (JSON-LD). */
+  jsonLd?: object;
+}
+
+const { title, description, noindex = false, jsonLd } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site).toString();
+
+// The link preview picture: the designer's 1200 x 630 image, unless a photo
+// was picked in Pages CMS (then it is cropped to that size).
+const cmsShare = sharePhoto
+  ? await getImage({ src: sharePhoto.src, width: 1200, height: 630, fit: 'cover', format: 'jpg' })
+  : undefined;
+const shareImageUrl = new URL(cmsShare?.src ?? IMAGES.shareImage, Astro.site).toString();
+const shareAlt =
+  sharePhoto?.alt ??
+  'Walk of Hearts, Independence, Oregon, February 2027, with red hearts hanging from a downtown lamppost';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta name="theme-color" content="#013230" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Independence Downtown Association" />
+    <meta property="og:title" content={page.share.title} />
+    <meta property="og:description" content={page.share.description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={shareImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={shareAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={page.share.title} />
+    <meta name="twitter:description" content={page.share.description} />
+    <meta name="twitter:image" content={shareImageUrl} />
+    <meta name="twitter:image:alt" content={shareAlt} />
+
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to the main content</a>
+    <slot />
+  </body>
+</html>

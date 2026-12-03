@@ -1,0 +1,69 @@
+---
+/*
+ * On phones, a bar sticks to the bottom of the screen once the visitor
+ * scrolls past the top of the page. Like the main button, it goes to the
+ * message planner. It steps aside while the planner itself is on screen,
+ * so it never covers the planner's own "Order this heart" button.
+ * Hidden on wider screens.
+ */
+import { page } from '../lib/content';
+---
+
+<div class="sticky-bar" data-sticky-bar hidden>
+  <a class="button sticky-bar__button" href="#plan">{page.hero.buttonLabel}</a>
+</div>
+
+<script>
+  const bar = document.querySelector<HTMLElement>('[data-sticky-bar]');
+  const watched = ['hero', 'plan']
+    .map((id) => document.getElementById(id))
+    .filter((el): el is HTMLElement => el !== null);
+
+  if (bar && watched.length && 'IntersectionObserver' in window) {
+    // Show the bar only when neither the top of the page nor the planner is on screen.
+    const onScreen = new Set<Element>();
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) onScreen.add(entry.target);
+        else onScreen.delete(entry.target);
+      });
+      const show = onScreen.size === 0;
+      bar.hidden = !show;
+      document.body.classList.toggle('has-sticky-bar', show);
+    });
+    watched.forEach((el) => observer.observe(el));
+  }
+</script>
+
+<style>
+  .sticky-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 50;
+    padding: var(--space-3) var(--page-gutter);
+    padding-bottom: calc(var(--space-3) + env(safe-area-inset-bottom));
+    background: var(--color-bg);
+    border-top: var(--rule);
+  }
+
+  .sticky-bar__button {
+    width: calc(100% - 4px);
+  }
+
+  /* Keep the bar from covering the bottom of the page. */
+  :global(body.has-sticky-bar) {
+    padding-bottom: 6rem;
+  }
+
+  @media (min-width: 48rem) {
+    .sticky-bar {
+      display: none !important;
+    }
+
+    :global(body.has-sticky-bar) {
+      padding-bottom: 0;
+    }
+  }
+</style>

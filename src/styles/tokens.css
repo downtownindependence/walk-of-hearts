@@ -1,0 +1,111 @@
+/*
+ * ===========================================================================
+ * THE LOOK OF THE SITE
+ *
+ * Every color, font, size and spacing value lives here. No other file sets a
+ * color or a font. To restyle the site, change the values below and the
+ * whole page follows. Nothing in this file affects how the planner works.
+ *
+ * Follows the IDA House Style Guide (December 2026, Walk of Hearts).
+ * ===========================================================================
+ */
+
+:root {
+  /* ---------------------------------------------------------------
+   * BRAND COLORS (IDA House Style Guide)
+   * --------------------------------------------------------------- */
+  --heart-red: #c1272d; /* the real hearts; primary accent, buttons */
+  --heart-deep: #9e1c23; /* hover and pressed red */
+  --ink: #1e1b18; /* cast iron: text, rules, outlines */
+  --brass: #c9962e; /* finials; decorative only, never for text on paper */
+  --paper: #f6efe3; /* page background */
+  --paper-deep: #eadfcb; /* cards, alternating sections */
+  --river-green: #013230; /* IDA anchor color: deadline bar, footer */
+  --white: #ffffff;
+
+  /* ---------------------------------------------------------------
+   * WHAT EACH COLOR IS USED FOR
+   * Change these to move a color to a different job.
+   * --------------------------------------------------------------- */
+  --color-accent: var(--heart-red);
+  --color-accent-dark: var(--heart-deep);
+  --color-on-accent: var(--white);
+
+  --color-bg: var(--paper);
+  --color-bg-alt: var(--paper-deep);
+  --color-text: var(--ink);
+  --color-text-muted: #4d4740; /* softer ink, still AA on both papers */
+  --color-border: var(--ink);
+  --color-focus: var(--ink); /* keyboard focus ring */
+  --color-input-bg: var(--white);
+
+  --color-band: var(--river-green); /* deadline bar and footer */
+  --color-on-band: var(--white);
+
+  --color-error: var(--heart-deep);
+
+  /* The planner preview heart. */
+  --color-heart-text: var(--white);
+
+  /* ---------------------------------------------------------------
+   * FONTS (exactly three)
+   * --------------------------------------------------------------- */
+  --font-script: 'Kaushan Script', cursive; /* "heart voice": title, messages */
+  --font-display: 'League Gothic', 'Arial Narrow', sans-serif; /* headlines, prices, buttons */
+  --font-body: 'Libre Franklin', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --text-sm: 0.9375rem;
+  --text-base: 1.0625rem; /* 17px */
+  --text-lg: 1.1875rem;
+  --text-xl: 1.5rem;
+  --text-2xl: clamp(2.25rem, 6vw, 3.25rem);
+  --text-3xl: clamp(2.5rem, 7vw, 3.75rem);
+  --text-title: clamp(64px, 9vw, 132px); /* "Walk of Hearts" */
+  --text-button: 1.625rem; /* 26px */
+
+  --weight-normal: 400;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+  --leading-tight: 1.05;
+  --leading-normal: 1.55;
+
+  /* League Gothic is always uppercase and spaced out a little. */
+  --tracking-display: 0.06em;
+  --tracking-wide: 0.12em;
+
+  /* ---------------------------------------------------------------
+   * SPACING AND SHAPES
+   * --------------------------------------------------------------- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+
+  --page-max: 70rem; /* about 1120px */
+  --text-max: 40rem;
+  --page-gutter: 1.25rem;
+  --section-gap: 4rem; /* 64px on phones */
+
+  --radius: 4px; /* buttons, inputs */
+  --radius-card: 6px;
+  --rule: 2px solid var(--ink); /* section label underline, card border */
+  --border-input: 2px solid var(--ink);
+  --border-button: 3px solid var(--ink);
+  --shadow-press: 4px 4px 0 var(--ink); /* letterpress button shadow */
+  --shadow-pressed: 2px 2px 0 var(--ink);
+
+  /* Buttons and other things people tap are at least this tall. */
+  --tap-min: 48px;
+}
+
+@media (min-width: 48rem) {
+  :root {
+    --text-base: 1.125rem; /* 18px on bigger screens */
+    --page-gutter: 2rem;
+    --section-gap: 6rem; /* 96px */
+  }
+}

@@ -1,0 +1,76 @@
+---
+import Section from './Section.astro';
+import { faq } from '../lib/content';
+
+// A blank line in an answer starts a new paragraph.
+const paragraphs = (answer: string) =>
+  answer
+    .split(/\n\s*\n/)
+    .map((part) => part.trim())
+    .filter(Boolean);
+---
+
+{
+  faq.length > 0 && (
+    <Section id="faq" title="Questions">
+      <div class="faq">
+        {faq.map((item) => (
+          <details class="faq__item">
+            <summary>{item.question}</summary>
+            <div class="faq__answer">
+              {paragraphs(item.answer).map((text) => (
+                <p>{text}</p>
+              ))}
+            </div>
+          </details>
+        ))}
+      </div>
+    </Section>
+  )
+}
+
+<style>
+  .faq {
+    max-width: var(--text-max);
+  }
+
+  .faq__item {
+    border-top: var(--rule);
+  }
+
+  .faq__item:last-child {
+    border-bottom: var(--rule);
+  }
+
+  summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    min-height: var(--tap-min);
+    padding-block: var(--space-3);
+    font-weight: var(--weight-bold);
+    cursor: pointer;
+    list-style: none;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  summary::after {
+    content: '+';
+    font-family: var(--font-display);
+    font-size: 2rem;
+    color: var(--color-accent);
+    flex: none;
+  }
+
+  details[open] summary::after {
+    content: '\2212';
+  }
+
+  .faq__answer {
+    padding-bottom: var(--space-3);
+  }
+</style>

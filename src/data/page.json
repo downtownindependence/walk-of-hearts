@@ -1,0 +1,76 @@
+{
+  "hero": {
+    "title": "Walk of Hearts",
+    "subtitle": "Independence, Oregon · February 2027",
+    "supportingLine": "Put your words on a red heart and hang it on a downtown lamppost for the whole month of February. Every heart helps fund IDA's work downtown all year.",
+    "buttonLabel": "Get your heart",
+    "zeffyLinkText": "Already know your message? Order in Zeffy"
+  },
+  "deadlineBar": {
+    "hangLine": "Hearts hang all February"
+  },
+  "howItWorks": [
+    {
+      "title": "Plan your message",
+      "text": "Write up to three short lines for each side of your heart and see how it will look."
+    },
+    {
+      "title": "Order in Zeffy",
+      "text": "Pick your heart, type your message into the boxes, and pay by card, Apple Pay, or Google Pay."
+    },
+    {
+      "title": "Find your heart downtown",
+      "text": "Your heart hangs on a downtown lamppost for the whole month of February."
+    }
+  ],
+  "classicCard": {
+    "title": "Classic Heart",
+    "text": "Your message, hand-hung downtown. Double-sided hearts carry a different message on each side.",
+    "doubleCaption": "Double-sided: a different message on each side."
+  },
+  "dedicationCard": {
+    "title": "Dedication Heart",
+    "text": "Add an emblem at the bottom of your heart: a paw, a pair of rings, or a dove. Choose one per side.",
+    "petCaption": "For a pet",
+    "loveCaption": "For love",
+    "memoryCaption": "In memory of"
+  },
+  "keepCard": {
+    "title": "Keep Your Heart",
+    "text": "Double-sided hearts only. Pick it up downtown after February. We'll email pickup days."
+  },
+  "orderSection": {
+    "intro": "Ordering takes a few minutes. Here's what to expect in Zeffy, the free platform IDA uses for orders:",
+    "steps": [
+      "Pick how many of each heart you want.",
+      "A set of message boxes appears for each heart. Type the lines you planned.",
+      "Pay by card, Apple Pay, or Google Pay.",
+      "Zeffy asks for an optional tip to Zeffy. You can change it to $0."
+    ]
+  },
+  "whyItMatters": {
+    "text": "Every heart supports the Independence Downtown Association's community programs, including flower baskets, holiday wreaths, the Last Day of School Celebration, Hop & Heritage Festival, and more. IDA is an all-volunteer 501(c)(3) nonprofit.",
+    "year": 2026,
+    "heartsSold": 116,
+    "amountRaised": 6276
+  },
+  "keepAndPickup": {
+    "text": "Hearts hang downtown for the whole month of February. If you added Keep Your Heart, you can pick yours up downtown after February. We'll email you the pickup days."
+  },
+  "emailSignup": {
+    "heading": "Get Walk of Hearts news",
+    "text": "Hear when hearts go on sale, when they go up, and what's happening downtown.",
+    "eventOnlyLabel": "Just Walk of Hearts. News about the hearts only.",
+    "everythingLabel": "Walk of Hearts and IDA's monthly newsletter. Everything happening downtown each month.",
+    "thanks": "You're on the list. Thank you!"
+  },
+  "share": {
+    "title": "Walk of Hearts · Independence, Oregon",
+    "description": "Put your words on a downtown lamppost all February. Order by January 8."
+  },
+  "contactEmail": "info@downtownindependence.com",
+  "links": {
+    "mainSite": "https://downtownindependence.com",
+    "holidaySite": "https://holidays.downtownindependence.com"
+  }
+}

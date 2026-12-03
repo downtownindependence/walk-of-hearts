@@ -1,0 +1,367 @@
+# Pages CMS setup (https://app.pagescms.org).
+# Each entry under "content" is one screen board members can edit.
+# The heart rules and Zeffy item names live in src/config/hearts.ts, which is
+# deliberately NOT listed here, so it can't be changed from Pages CMS.
+
+media:
+  input: src/assets/uploads
+  output: /uploads
+  categories: [image]
+
+content:
+  - name: sale
+    label: Sale, dates and prices
+    type: file
+    path: src/data/sale.json
+    description: Whether hearts are on sale, key dates, pickup details, the Zeffy link, and the prices shown on the page.
+    fields:
+      - name: saleStatus
+        label: Sale status
+        type: select
+        required: true
+        default: on-sale
+        description: Changes the whole page. On sale and Almost gone show the order buttons and the message planner. Coming soon, Sold out and Closed hide them and point people to the email signup instead. Nothing changes on its own.
+        options:
+          values:
+            - { value: coming-soon, label: 'Coming soon' }
+            - { value: on-sale, label: 'On sale' }
+            - { value: almost-gone, label: 'Almost gone' }
+            - { value: sold-out, label: 'Sold out' }
+            - { value: closed, label: 'Closed' }
+
+      - name: heartsLeft
+        label: Hearts left
+        type: number
+        required: false
+        description: Optional. Shown at the top of the page, for example "38 hearts left". Leave blank to hide the number.
+
+      - name: orderCloseDate
+        label: Order close date
+        type: date
+        required: false
+        options:
+          format: 'yyyy-MM-dd'
+        description: The last day to order. Shown as "Orders close Friday, January 8". Change Sale status to Closed yourself after this date.
+
+      - name: displayStart
+        label: Hearts go up
+        type: date
+        required: false
+        options:
+          format: 'yyyy-MM-dd'
+        description: First day of the display. Leave blank to show "Coming soon".
+
+      - name: displayEnd
+        label: Hearts come down
+        type: date
+        required: false
+        options:
+          format: 'yyyy-MM-dd'
+        description: Last day of the display. Leave blank to show "Coming soon".
+
+      - name: pickupDays
+        label: Pickup days and times
+        type: string
+        required: false
+        description: For Keep Your Heart buyers, for example "Saturday, March 6, 10 AM to 2 PM". Leave blank to show "Coming soon".
+
+      - name: pickupLocation
+        label: Pickup location
+        type: string
+        required: false
+        description: For example "IDA booth at the Main Street fountain". Leave blank to show "Coming soon".
+
+      - name: zeffyUrl
+        label: Zeffy order link
+        type: string
+        required: true
+        pattern:
+          regex: '^https://.+'
+          message: 'Paste a full web address starting with https://'
+        description: Every "Order a heart" button opens this page.
+
+      - name: prices
+        label: Prices shown on the page
+        type: object
+        description: Change the price in Zeffy first, then here. Also ask Sydney to update the message planner, which reads its prices from a locked file.
+        fields:
+          - name: classicSingle
+            label: Classic Heart, single-sided ($)
+            type: number
+            required: true
+            description: Change the price in Zeffy first, then here.
+          - name: classicDouble
+            label: Classic Heart, double-sided ($)
+            type: number
+            required: true
+            description: Change the price in Zeffy first, then here.
+          - name: dedicationSingle
+            label: Dedication Heart, single-sided ($)
+            type: number
+            required: true
+            description: Change the price in Zeffy first, then here.
+          - name: dedicationDouble
+            label: Dedication Heart, double-sided ($)
+            type: number
+            required: true
+            description: Change the price in Zeffy first, then here.
+          - name: keep
+            label: Keep Your Heart add-on ($)
+            type: number
+            required: true
+            description: Change the price in Zeffy first, then here.
+
+  - name: page
+    label: Page text
+    type: file
+    path: src/data/page.json
+    description: The words on the page, section by section.
+    fields:
+      - name: hero
+        label: Top of the page
+        type: object
+        description: The big title and the line under it are read together by search engines, so keep "Walk of Hearts", "Independence" and the year in them.
+        fields:
+          - name: title
+            label: Big script title
+            type: string
+            required: true
+            description: Shown very large in red script. For example "Walk of Hearts".
+          - name: subtitle
+            label: Line under the title
+            type: string
+            required: true
+            description: Shown in capitals, for example "Independence, Oregon · February 2027".
+          - name: supportingLine
+            label: Supporting line
+            type: text
+            required: true
+            description: One or two sentences under the title.
+          - name: buttonLabel
+            label: Main button text
+            type: string
+            required: true
+            description: The red button. It scrolls down to the message planner. Shown in capitals.
+          - name: zeffyLinkText
+            label: Order link text
+            type: string
+            required: true
+            description: The small link under the button that goes straight to Zeffy, for people who already know their message.
+
+      - name: deadlineBar
+        label: Green deadline bar
+        type: object
+        description: The bar at the very top of the page and above the planner. Its first part is written for you from the sale status and order close date, for example "Orders close January 8".
+        fields:
+          - name: hangLine
+            label: When hearts hang
+            type: string
+            required: false
+            description: Shown after the order deadline, for example "Hearts hang all February". Leave blank to hide it.
+
+      - name: howItWorks
+        label: How it works steps
+        type: object
+        list:
+          min: 1
+          max: 4
+          collapsible:
+            summary: '{fields.title}'
+        description: Shown as numbered steps. Drag to reorder.
+        fields:
+          - name: title
+            label: Step title
+            type: string
+            required: true
+          - name: text
+            label: Step text
+            type: text
+            required: true
+
+      - name: classicCard
+        label: Classic Heart card
+        type: object
+        description: Prices come from "Sale, dates and prices".
+        fields:
+          - { name: title, label: Title, type: string, required: true }
+          - { name: text, label: Text, type: text, required: true }
+          - name: doubleCaption
+            label: Caption under the double-sided picture
+            type: string
+            required: true
+
+      - name: dedicationCard
+        label: Dedication Heart card
+        type: object
+        description: Prices come from "Sale, dates and prices".
+        fields:
+          - { name: title, label: Title, type: string, required: true }
+          - { name: text, label: Text, type: text, required: true }
+          - { name: petCaption, label: Caption under the paw print heart, type: string, required: true }
+          - { name: loveCaption, label: Caption under the rings heart, type: string, required: true }
+          - { name: memoryCaption, label: Caption under the dove heart, type: string, required: true }
+
+      - name: keepCard
+        label: Keep Your Heart note
+        type: object
+        description: The dashed note under the heart cards. The price is added after the title automatically.
+        fields:
+          - { name: title, label: Title, type: string, required: true }
+          - { name: text, label: Text, type: text, required: true }
+
+      - name: orderSection
+        label: Order section
+        type: object
+        fields:
+          - name: intro
+            label: Intro
+            type: text
+            required: true
+          - name: steps
+            label: What to expect in Zeffy
+            type: string
+            list: true
+            description: One short line each. Drag to reorder.
+
+      - name: whyItMatters
+        label: Why it matters
+        type: object
+        fields:
+          - name: text
+            label: Text
+            type: text
+            required: true
+          - name: year
+            label: Last year
+            type: number
+            required: false
+            description: The year the numbers below are from. Leave the numbers blank to hide them.
+          - name: heartsSold
+            label: Hearts last year
+            type: number
+            required: false
+          - name: amountRaised
+            label: Raised last year ($)
+            type: number
+            required: false
+
+      - name: keepAndPickup
+        label: Keep Your Heart and pickup
+        type: object
+        description: Pickup days and location come from "Sale, dates and prices".
+        fields:
+          - { name: text, label: Text, type: text, required: true }
+
+      - name: emailSignup
+        label: Email signup wording
+        type: object
+        description: The signup in the green footer. Signups go to IDA's EmailOctopus list, tagged "Walk of Hearts".
+        fields:
+          - { name: heading, label: Heading, type: string, required: true }
+          - { name: text, label: Text, type: text, required: true }
+          - name: eventOnlyLabel
+            label: Choice 1 (Walk of Hearts only)
+            type: string
+            required: true
+          - name: everythingLabel
+            label: Choice 2 (Walk of Hearts and the monthly newsletter)
+            type: string
+            required: true
+          - name: thanks
+            label: Thank-you message
+            type: string
+            required: true
+            description: Shown after someone signs up.
+
+      - name: share
+        label: Link preview wording
+        type: object
+        description: What shows when someone shares the page on Facebook or in a text. Google uses its own fixed title and description.
+        fields:
+          - { name: title, label: Title, type: string, required: true }
+          - { name: description, label: Description, type: text, required: true }
+
+      - name: contactEmail
+        label: Contact email
+        type: string
+        required: true
+        pattern:
+          regex: '^[^@\s]+@[^@\s]+\.[^@\s]+$'
+          message: 'Enter an email address'
+
+      - name: links
+        label: Footer links
+        type: object
+        fields:
+          - name: mainSite
+            label: Main IDA website
+            type: string
+            required: true
+            pattern:
+              regex: '^https?://.+'
+              message: 'Enter a full web address starting with https://'
+          - name: holidaySite
+            label: Holiday website
+            type: string
+            required: true
+            pattern:
+              regex: '^https?://.+'
+              message: 'Enter a full web address starting with https://'
+
+  - name: faq
+    label: FAQ
+    type: file
+    path: src/data/faq.json
+    description: Questions and answers near the bottom of the page.
+    fields:
+      - name: questions
+        label: Questions
+        type: object
+        list:
+          collapsible:
+            summary: '{fields.question}'
+        description: Add, edit, or drag to reorder. Leave a blank line in an answer to start a new paragraph.
+        fields:
+          - name: question
+            label: Question
+            type: string
+            required: true
+          - name: answer
+            label: Answer
+            type: text
+            required: true
+
+  - name: photos
+    label: Photos
+    type: file
+    path: src/data/photos.json
+    description: Optional photos. The lamppost and heart pictures are part of the design and live in the code. Every photo you add needs a short description for people who use screen readers.
+    fields:
+      - name: why
+        label: Why it matters photo
+        type: object
+        description: Optional. A real photo of hearts downtown, shown next to the "Why it matters" text. Leave blank to show no photo.
+        fields:
+          - name: image
+            label: Photo
+            type: image
+            required: false
+          - name: alt
+            label: Description (alt text)
+            type: string
+            required: false
+            description: Needed if you pick a photo. What it shows, in a few words, for example "Red hearts on lampposts along Main Street".
+      - name: share
+        label: Link preview photo
+        type: object
+        description: Optional. Replaces the designer's link preview picture when someone shares the page. Cropped to 1200 by 630. Leave blank to keep the designer's picture.
+        fields:
+          - name: image
+            label: Photo
+            type: image
+            required: false
+          - name: alt
+            label: Description (alt text)
+            type: string
+            required: false
+            description: Needed if you pick a photo.

@@ -1,0 +1,25 @@
+---
+import Section from './Section.astro';
+import { page, sale } from '../lib/content';
+---
+
+<Section id="order" title="Order your heart" alt>
+  <div class="section__intro">
+    <p>{page.orderSection.intro}</p>
+    <ol class="expect">
+      {page.orderSection.steps.map((step) => <li>{step}</li>)}
+    </ol>
+    <a class="button" href={sale.zeffyUrl}>Order a heart</a>
+  </div>
+</Section>
+
+<style>
+  .expect {
+    padding-left: var(--space-5);
+    margin: 0 0 var(--space-5);
+  }
+
+  .expect li {
+    margin-bottom: var(--space-2);
+  }
+</style>

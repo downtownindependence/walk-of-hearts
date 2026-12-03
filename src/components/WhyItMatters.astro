@@ -1,0 +1,93 @@
+---
+import { Image } from 'astro:assets';
+import Section from './Section.astro';
+import { page, whyPhoto } from '../lib/content';
+
+const { text, year, heartsSold, amountRaised } = page.whyItMatters;
+const money = (amount: number) =>
+  amount.toLocaleString('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
+const showStats = heartsSold !== undefined || amountRaised !== undefined;
+---
+
+<Section id="why" title="Why it matters">
+  <div class:list={['why', whyPhoto && 'why--photo']}>
+    <div>
+      <p class="section__intro">{text}</p>
+      {
+        showStats && (
+          <dl class="stats" aria-label={year ? `Walk of Hearts ${year}` : 'Last year'}>
+            {heartsSold !== undefined && (
+              <div class="stats__item">
+                <dt>Hearts{year ? ` in ${year}` : ''}</dt>
+                <dd class="display">{heartsSold.toLocaleString('en-US')}</dd>
+              </div>
+            )}
+            {amountRaised !== undefined && (
+              <div class="stats__item">
+                <dt>Raised{year ? ` in ${year}` : ''}</dt>
+                <dd class="display">{money(amountRaised)}</dd>
+              </div>
+            )}
+          </dl>
+        )
+      }
+    </div>
+    {
+      whyPhoto && (
+        <Image
+          class="why__photo"
+          src={whyPhoto.src}
+          alt={whyPhoto.alt}
+          widths={[480, 800, 1200]}
+          sizes="(min-width: 48rem) 45vw, 100vw"
+          loading="lazy"
+        />
+      )
+    }
+  </div>
+</Section>
+
+<style>
+  .why {
+    display: grid;
+    gap: var(--space-6);
+  }
+
+  .stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-6);
+    margin: var(--space-5) 0 0;
+  }
+
+  .stats__item {
+    display: flex;
+    flex-direction: column-reverse;
+    min-width: 9rem;
+  }
+
+  .stats dd {
+    margin: 0;
+    font-size: clamp(3.5rem, 9vw, 5rem);
+    color: var(--color-accent);
+    line-height: 1;
+  }
+
+  .stats dt {
+    color: var(--color-text-muted);
+    font-weight: var(--weight-semibold);
+  }
+
+  .why__photo {
+    width: 100%;
+    border: var(--rule);
+    border-radius: var(--radius-card);
+  }
+
+  @media (min-width: 48rem) {
+    .why--photo {
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+    }
+  }
+</style>

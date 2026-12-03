@@ -1,0 +1,17 @@
+---
+/* One page section with its single H2 heading (a League Gothic section label). */
+interface Props {
+  id: string;
+  title: string;
+  /** Use the deeper paper color, for every other section. */
+  alt?: boolean;
+}
+const { id, title, alt = false } = Astro.props;
+---
+
+<section class:list={['section', alt && 'section--alt']} id={id} aria-labelledby={`${id}-heading`}>
+  <div class="wrap">
+    <h2 class="section-label" id={`${id}-heading`}>{title}</h2>
+    <slot />
+  </div>
+</section>

@@ -1,0 +1,737 @@
+---
+/*
+ * The message planner. People try out their heart message here before
+ * ordering in Zeffy. Nothing typed here is saved or sent anywhere: it only
+ * lives on the visitor's screen until they leave the page.
+ *
+ * All rules (line limits, allowed characters, emblems, Zeffy items, prices)
+ * come from src/config/hearts.ts through src/lib/message.ts. Artwork comes
+ * from src/config/design.ts.
+ */
+import Section from './Section.astro';
+import DeadlineBar from './DeadlineBar.astro';
+import { sale } from '../lib/content';
+import {
+  EMBLEMS,
+  EMBLEM_PRICE,
+  KEEP_PRICE,
+  LINE_LIMITS,
+  NO_EMBLEM,
+  ZEFFY_QUESTIONS,
+  findZeffyItem,
+} from '../config/hearts';
+import { emblemImage, IMAGES } from '../config/design';
+
+const sides = [1, 2] as const;
+const startItem = findZeffyItem({ sides: 1, emblem: false, keep: false });
+
+// White emblems for the preview heart, handed to the script below.
+const previewEmblems = Object.fromEntries(EMBLEMS.map((emblem) => [emblem, emblemImage(emblem)]));
+---
+
+<DeadlineBar />
+<Section id="plan" title="Plan your message">
+  <p class="section__intro">
+    Try your message here first, then copy each line into Zeffy. Nothing you type here is
+    saved or sent anywhere.
+  </p>
+
+  <noscript>
+    <p class="note">
+      The planner needs JavaScript turned on. You can still order: each side has three
+      lines of up to 5, 9, and 8 characters.
+    </p>
+  </noscript>
+
+  <div class="planner" data-planner data-emblem-images={JSON.stringify(previewEmblems)}>
+    <form class="planner__form" autocomplete="off" novalidate>
+      <fieldset class="choice">
+        <legend>How many sides?</legend>
+        <label class="choice__option">
+          <input type="radio" name="sides" value="1" checked />
+          <span>Single-sided <span class="muted">(one message)</span></span>
+        </label>
+        <label class="choice__option">
+          <input type="radio" name="sides" value="2" />
+          <span>Double-sided <span class="muted">(a message on each side)</span></span>
+        </label>
+      </fieldset>
+
+      {
+        sides.map((side) => {
+          const questions = side === 1 ? ZEFFY_QUESTIONS.side1 : ZEFFY_QUESTIONS.side2;
+          return (
+            <div class="side" data-side={side} hidden={side === 2}>
+              <fieldset class="side__lines">
+                <legend>Side {side}</legend>
+                {LINE_LIMITS.map((limit, index) => {
+                  const id = `side${side}-line${index + 1}`;
+                  return (
+                    <div class="line">
+                      <label class="field-label" for={id}>
+                        {questions.lines[index]}
+                      </label>
+                      <div class="line__row">
+                        <input
+                          class="input line__input"
+                          id={id}
+                          type="text"
+                          data-line
+                          data-side={side}
+                          data-index={index}
+                          data-limit={limit}
+                          autocomplete="off"
+                          autocapitalize="characters"
+                          autocorrect="off"
+                          spellcheck="false"
+                          aria-describedby={`${id}-count ${id}-message`}
+                        />
+                        <button
+                          type="button"
+                          class="button button--secondary button--small line__copy"
+                          data-copy={id}
+                          aria-label={`Copy side ${side}, line ${index + 1}`}
+                        >
+                          Copy
+                        </button>
+                      </div>
+                      <div class="line__meta">
+                        <span class="line__count" id={`${id}-count`} data-count>
+                          0 / {limit}
+                        </span>
+                        <span class="visually-hidden" aria-live="polite" data-announce />
+                      </div>
+                      <p class="line__message" id={`${id}-message`} data-message aria-live="polite" />
+                    </div>
+                  );
+                })}
+              </fieldset>
+
+              {side === 1 && (
+                <div class="offer" data-emblem-offer hidden>
+                  <label class="choice__option">
+                    <input type="checkbox" data-emblem-toggle />
+                    <span>Add an emblem (+${EMBLEM_PRICE})</span>
+                  </label>
+                  <p class="muted offer__hint">
+                    A paw print, rings, or a dove at the bottom of your heart. This makes it a
+                    Dedication Heart.
+                  </p>
+                </div>
+              )}
+
+              <fieldset class="choice emblem-choice" data-emblem-picker={side} hidden>
+                <legend>{questions.emblem}</legend>
+                {[...EMBLEMS, ...(side === 2 ? [NO_EMBLEM] : [])].map((emblem) => {
+                  const icon = emblemImage(emblem, 'black');
+                  return (
+                    <label class="choice__option">
+                      <input type="radio" name={`emblem${side}`} value={emblem} />
+                      {icon && <img class="choice__icon" src={icon} alt="" width="28" height="28" />}
+                      <span>{emblem}</span>
+                    </label>
+                  );
+                })}
+              </fieldset>
+            </div>
+          );
+        })
+      }
+
+      <div class="offer" data-keep-offer hidden>
+        <label class="choice__option">
+          <input type="checkbox" data-keep-toggle />
+          <span>Keep my heart (+${KEEP_PRICE})</span>
+        </label>
+        <p class="muted offer__hint">Pick up your heart after the display and take it home.</p>
+      </div>
+    </form>
+
+    <div class="planner__result">
+      <h3>Preview</h3>
+
+      <div class="side-toggle" role="group" aria-label="Which side to preview" data-side-toggle hidden>
+        <button type="button" class="side-toggle__button" data-show-side="1" aria-pressed="true">
+          Side 1
+        </button>
+        <button type="button" class="side-toggle__button" data-show-side="2" aria-pressed="false">
+          Side 2
+        </button>
+      </div>
+
+      {
+        sides.map((side) => (
+          <figure class="preview" data-preview={side} hidden={side === 2}>
+            <div class="heart" role="img" data-heart aria-label={`Side ${side} preview: empty`}>
+              <picture>
+                <source srcset={`${IMAGES.heartBlank}.webp`} type="image/webp" />
+                <img class="heart__image" src={`${IMAGES.heartBlank}.png`} alt="" width="1200" height="1200" />
+              </picture>
+              <div class="heart__message" data-message-box>
+                <span class="heart__line" data-preview-line="0" />
+                <span class="heart__line" data-preview-line="1" />
+                <span class="heart__line" data-preview-line="2" />
+              </div>
+              <img class="heart__emblem" data-preview-emblem alt="" hidden />
+            </div>
+          </figure>
+        ))
+      }
+
+      <p class="note screenshot-note">
+        <strong>Screenshot your heart before you order.</strong> Zeffy's receipt won't show your
+        message.
+      </p>
+
+      <p class="price">
+        <span class="display">Price</span>
+        <strong class="display" data-price>${startItem.price}</strong>
+      </p>
+      <p class="zeffy-item" data-item>
+        In Zeffy, choose "{startItem.name}" (${startItem.price}).
+      </p>
+      <ul class="todo" data-todo aria-live="polite"></ul>
+
+      <a class="button order-button" href={sale.zeffyUrl}>Order this heart</a>
+    </div>
+  </div>
+</Section>
+
+<script>
+  import { findZeffyItem, NO_EMBLEM } from '../config/hearts';
+  import { cleanWhileTyping, countCharacters, explainBlocked } from '../lib/message';
+
+  const root = document.querySelector<HTMLElement>('[data-planner]');
+  if (root) setUpPlanner(root);
+
+  function setUpPlanner(planner: HTMLElement) {
+    const form = planner.querySelector('form')!;
+    const lineInputs = [...planner.querySelectorAll<HTMLInputElement>('[data-line]')];
+    const emblemOffer = planner.querySelector<HTMLElement>('[data-emblem-offer]')!;
+    const emblemToggle = planner.querySelector<HTMLInputElement>('[data-emblem-toggle]')!;
+    const keepOffer = planner.querySelector<HTMLElement>('[data-keep-offer]')!;
+    const keepToggle = planner.querySelector<HTMLInputElement>('[data-keep-toggle]')!;
+    const priceEl = planner.querySelector<HTMLElement>('[data-price]')!;
+    const itemEl = planner.querySelector<HTMLElement>('[data-item]')!;
+    const todoEl = planner.querySelector<HTMLElement>('[data-todo]')!;
+    const sideToggle = planner.querySelector<HTMLElement>('[data-side-toggle]')!;
+    const emblemImages: Record<string, string> = JSON.parse(planner.dataset.emblemImages ?? '{}');
+
+    /** Which side the preview shows (only matters for double-sided hearts). */
+    let previewSide = 1;
+
+    const announceTimers = new WeakMap<HTMLInputElement, number>();
+    const lineBox = (input: HTMLInputElement) => input.closest('.line') as HTMLElement;
+    const limitOf = (input: HTMLInputElement) => Number(input.dataset.limit);
+    const sideCount = () =>
+      (form.querySelector<HTMLInputElement>('input[name="sides"]:checked')?.value === '2' ? 2 : 1);
+    const linesFor = (side: number) =>
+      lineInputs.filter((input) => input.dataset.side === String(side));
+    const emblemFor = (side: number) =>
+      form.querySelector<HTMLInputElement>(`input[name="emblem${side}"]:checked`)?.value;
+
+    /* ----- Cleaning each line as people type ----- */
+
+    const shownAt = new WeakMap<HTMLInputElement, number>();
+
+    /**
+     * Show why something was left out. A message stays up for at least a few
+     * seconds, so it doesn't vanish on the very next key press.
+     */
+    function showMessage(input: HTMLInputElement, text: string) {
+      const message = lineBox(input).querySelector<HTMLElement>('[data-message]')!;
+      if (text) {
+        message.textContent = text;
+        shownAt.set(input, Date.now());
+      } else if (input.value === '' || Date.now() - (shownAt.get(input) ?? 0) > 5000) {
+        message.textContent = '';
+      }
+    }
+
+    function updateCounter(input: HTMLInputElement) {
+      const limit = limitOf(input);
+      const count = countCharacters(input.value);
+      const box = lineBox(input);
+      const counter = box.querySelector<HTMLElement>('[data-count]')!;
+      counter.textContent = `${count} / ${limit}`;
+      counter.classList.toggle('line__count--full', count >= limit);
+
+      // Screen readers hear the count after a short pause in typing, so
+      // they aren't interrupted on every key.
+      const announce = box.querySelector<HTMLElement>('[data-announce]')!;
+      window.clearTimeout(announceTimers.get(input));
+      announceTimers.set(
+        input,
+        window.setTimeout(() => {
+          announce.textContent =
+            count >= limit
+              ? `${count} of ${limit} characters. This line is full.`
+              : `${count} of ${limit} characters used.`;
+        }, 700),
+      );
+    }
+
+    function clean(input: HTMLInputElement, final: boolean) {
+      const raw = input.value;
+      const limit = limitOf(input);
+      const result = cleanWhileTyping(raw, limit, { final });
+
+      if (result.text !== raw) {
+        // Keep the cursor where the person was typing.
+        const caret = input.selectionStart ?? raw.length;
+        const before = cleanWhileTyping(raw.slice(0, caret), limit).text.length;
+        input.value = result.text;
+        if (!final && document.activeElement === input) {
+          const position = Math.min(before, result.text.length);
+          input.setSelectionRange(position, position);
+        }
+      }
+
+      const line = Number(input.dataset.index) + 1;
+      if (result.blocked.length > 0) {
+        // One sentence per kind of problem, for example an accent and an emoji.
+        const sentences = [...new Set(result.blocked.map(explainBlocked))];
+        showMessage(input, sentences.slice(0, 2).join(' '));
+      } else if (result.cutOff) {
+        showMessage(input, `Line ${line} fits ${limit} characters, so the extra was left off.`);
+      } else {
+        showMessage(input, '');
+      }
+      updateCounter(input);
+    }
+
+    lineInputs.forEach((input) => {
+      input.addEventListener('input', (event) => {
+        // Wait while a phone keyboard is still putting a word together.
+        if ((event as InputEvent).isComposing) return;
+        clean(input, false);
+        update();
+      });
+      input.addEventListener('compositionend', () => {
+        clean(input, false);
+        update();
+      });
+      input.addEventListener('blur', () => {
+        clean(input, true);
+        update();
+      });
+      // Typing on a side shows that side in the preview.
+      input.addEventListener('focus', () => showSide(Number(input.dataset.side)));
+    });
+
+    /* ----- Copy buttons ----- */
+
+    planner.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((button) => {
+      button.addEventListener('click', async () => {
+        const input = document.getElementById(button.dataset.copy!) as HTMLInputElement;
+        const original = button.textContent;
+        try {
+          await navigator.clipboard.writeText(input.value);
+          button.textContent = 'Copied';
+        } catch {
+          // Older browsers: select the text so people can copy it themselves.
+          input.focus();
+          input.select();
+          button.textContent = 'Selected';
+        }
+        window.setTimeout(() => (button.textContent = original), 2000);
+      });
+    });
+
+    /* ----- Side 1 / Side 2 switch above the preview ----- */
+
+    sideToggle.querySelectorAll<HTMLButtonElement>('[data-show-side]').forEach((button) => {
+      button.addEventListener('click', () => showSide(Number(button.dataset.showSide)));
+    });
+
+    function showSide(side: number) {
+      previewSide = side;
+      update();
+    }
+
+    /* ----- Everything else follows from the current choices ----- */
+
+    form.addEventListener('change', (event) => {
+      const target = event.target as HTMLInputElement;
+      if (target.name === 'emblem1') previewSide = 1;
+      if (target.name === 'emblem2') previewSide = 2;
+      update();
+    });
+    form.addEventListener('submit', (event) => event.preventDefault());
+
+    function update() {
+      const sides = sideCount();
+      const hasLine1 = linesFor(1)[0].value.trim() !== '';
+      const wantsEmblem = emblemToggle.checked;
+      const keep = sides === 2 && keepToggle.checked;
+      if (sides === 1) previewSide = 1;
+
+      planner.querySelector<HTMLElement>('[data-side="2"].side')!.hidden = sides !== 2;
+
+      // The emblem offer appears once side 1 line 1 has text, and stays if chosen.
+      emblemOffer.hidden = !hasLine1 && !wantsEmblem;
+      planner.querySelector<HTMLElement>('[data-emblem-picker="1"]')!.hidden = !wantsEmblem;
+      planner.querySelector<HTMLElement>('[data-emblem-picker="2"]')!.hidden = !wantsEmblem || sides !== 2;
+      keepOffer.hidden = sides !== 2;
+
+      // Price and which Zeffy item to pick.
+      const item = findZeffyItem({ sides, emblem: wantsEmblem, keep });
+      priceEl.textContent = `$${item.price}`;
+      itemEl.textContent = `In Zeffy, choose "${item.name}" ($${item.price}).`;
+
+      // Gentle reminders of anything still missing.
+      const todo: string[] = [];
+      if (!hasLine1) todo.push('Add line 1 on side 1.');
+      if (sides === 2 && linesFor(2)[0].value.trim() === '') todo.push('Add line 1 on side 2.');
+      if (wantsEmblem && !emblemFor(1)) todo.push('Pick an emblem for side 1.');
+      if (wantsEmblem && sides === 2 && !emblemFor(2)) todo.push('Pick an emblem for side 2, or "No emblem on this side".');
+      todoEl.replaceChildren(
+        ...todo.map((text) => {
+          const li = document.createElement('li');
+          li.textContent = text;
+          return li;
+        }),
+      );
+
+      // Side switch and which preview heart shows.
+      sideToggle.hidden = sides !== 2;
+      sideToggle.querySelectorAll<HTMLButtonElement>('[data-show-side]').forEach((button) => {
+        button.setAttribute('aria-pressed', String(Number(button.dataset.showSide) === previewSide));
+      });
+      [1, 2].forEach((side) => {
+        planner.querySelector<HTMLElement>(`[data-preview="${side}"]`)!.hidden = side !== previewSide;
+        updatePreview(side, wantsEmblem ? emblemFor(side) : undefined);
+      });
+    }
+
+    function updatePreview(side: number, emblem: string | undefined) {
+      const preview = planner.querySelector<HTMLElement>(`[data-preview="${side}"]`)!;
+      const lines = linesFor(side).map((input) => input.value.trim());
+
+      lines.forEach((text, index) => {
+        const el = preview.querySelector<HTMLElement>(`[data-preview-line="${index}"]`)!;
+        // <3 prints as a heart.
+        el.textContent = text.replaceAll('<3', '♥');
+      });
+
+      // The emblem sits at the bottom point and never moves the message.
+      const emblemEl = preview.querySelector<HTMLImageElement>('[data-preview-emblem]')!;
+      const emblemSrc = emblem && emblem !== NO_EMBLEM ? emblemImages[emblem] : undefined;
+      if (emblemSrc) {
+        if (emblemEl.getAttribute('src') !== emblemSrc) emblemEl.src = emblemSrc;
+        emblemEl.hidden = false;
+      } else {
+        emblemEl.hidden = true;
+      }
+
+      const words =
+        lines
+          .filter(Boolean)
+          .map((text) => text.replaceAll('<3', ' heart ').replace(/ +/g, ' ').trim())
+          .join(', ') || 'empty';
+      const emblemWords = emblemSrc ? `, with ${emblem}` : '';
+      preview
+        .querySelector('[data-heart]')!
+        .setAttribute('aria-label', `Side ${side} preview: ${words}${emblemWords}`);
+
+      fitMessage(preview);
+    }
+
+    /* ----- Fitting the message on the heart ----- */
+
+    /**
+     * Every line on a heart is the same size. If any line is too wide (or
+     * three lines are too tall), the whole message shrinks together.
+     */
+    function fitMessage(preview: HTMLElement) {
+      const heart = preview.querySelector<HTMLElement>('[data-heart]')!;
+      const box = preview.querySelector<HTMLElement>('[data-message-box]')!;
+      const width = heart.clientWidth;
+      if (!width) return; // hidden right now; fitted when shown
+
+      const base = width * 0.125;
+      box.style.fontSize = `${base}px`;
+      const lines = [...box.querySelectorAll<HTMLElement>('.heart__line')].filter(
+        (line) => line.textContent,
+      );
+      if (lines.length === 0) return;
+
+      const widest = Math.max(...lines.map((line) => line.offsetWidth));
+      const scale = Math.min(1, (width * 0.6) / widest, (width * 0.36) / box.offsetHeight);
+      box.style.fontSize = `${base * scale}px`;
+    }
+
+    // Re-fit when the heart changes size or the script font finishes loading.
+    const fitAll = () =>
+      planner.querySelectorAll<HTMLElement>('[data-preview]').forEach((preview) => fitMessage(preview));
+    new ResizeObserver(fitAll).observe(planner);
+    document.fonts?.ready.then(fitAll);
+
+    update();
+  }
+</script>
+
+<style>
+  .planner {
+    display: grid;
+    gap: var(--space-7);
+    margin-top: var(--space-5);
+  }
+
+  fieldset {
+    border: 0;
+    margin: 0 0 var(--space-5);
+    padding: 0;
+    min-width: 0;
+  }
+
+  legend {
+    font-family: var(--font-display);
+    font-size: 1.75rem;
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-display);
+    margin-bottom: var(--space-3);
+    padding: 0;
+  }
+
+  .choice {
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .choice__option {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    min-height: var(--tap-min);
+    padding: var(--space-2) var(--space-3);
+    border: var(--border-input);
+    border-radius: var(--radius);
+    background: var(--color-input-bg);
+    cursor: pointer;
+  }
+
+  .choice__option:has(input:checked) {
+    outline: 3px solid var(--color-accent);
+    outline-offset: -1px;
+  }
+
+  .choice__option:has(input:focus-visible) {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+
+  .choice__option input {
+    width: 1.25rem;
+    height: 1.25rem;
+    accent-color: var(--color-accent);
+    flex: none;
+  }
+
+  .choice__icon {
+    width: 1.75rem;
+    height: 1.75rem;
+    flex: none;
+  }
+
+  .side {
+    border-top: var(--rule);
+    padding-top: var(--space-5);
+  }
+
+  .line {
+    margin-bottom: var(--space-4);
+  }
+
+  .line__row {
+    display: flex;
+    gap: var(--space-3);
+    align-items: center;
+  }
+
+  .line__input {
+    flex: 1;
+    min-width: 0;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .line__meta {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+    margin-top: var(--space-1);
+  }
+
+  .line__count--full {
+    color: var(--color-accent-dark);
+    font-weight: var(--weight-bold);
+  }
+
+  .line__message {
+    margin: var(--space-1) 0 0;
+    font-size: var(--text-sm);
+    font-weight: var(--weight-semibold);
+    color: var(--color-error);
+  }
+
+  .line__message:empty {
+    display: none;
+  }
+
+  .offer {
+    margin-bottom: var(--space-5);
+  }
+
+  .offer__hint {
+    margin: var(--space-2) 0 0;
+    font-size: var(--text-sm);
+  }
+
+  .planner__result {
+    align-self: start;
+  }
+
+  .planner__result h3 {
+    font-size: 1.75rem;
+  }
+
+  /* ----- Side 1 / Side 2 switch ----- */
+
+  .side-toggle {
+    display: inline-flex;
+    border: var(--border-input);
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin-bottom: var(--space-4);
+  }
+
+  .side-toggle__button {
+    min-height: var(--tap-min);
+    padding: 0 var(--space-5);
+    border: 0;
+    background: var(--color-input-bg);
+    color: var(--color-text);
+    font-family: var(--font-display);
+    font-size: 1.375rem;
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-display);
+    cursor: pointer;
+  }
+
+  .side-toggle__button + .side-toggle__button {
+    border-left: var(--border-input);
+  }
+
+  .side-toggle__button[aria-pressed='true'] {
+    background: var(--color-text);
+    color: var(--color-input-bg);
+  }
+
+  .side-toggle__button:focus-visible {
+    outline-offset: -4px;
+    outline-color: var(--color-accent);
+  }
+
+  /* ----- The preview heart ----- */
+
+  .preview {
+    margin: 0;
+  }
+
+  .heart {
+    position: relative;
+    width: min(100%, 24rem);
+    margin-inline: auto;
+  }
+
+  .heart__image {
+    width: 100%;
+    height: auto;
+  }
+
+  /* The message: white script, all caps, centered, tilted like the real hearts. */
+  .heart__message {
+    position: absolute;
+    left: 49%;
+    top: 44%;
+    transform: translate(-50%, -50%) rotate(-9deg);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: var(--color-heart-text);
+    font-family: var(--font-script);
+    line-height: 1.05;
+    text-transform: uppercase;
+    text-align: center;
+    white-space: pre;
+    pointer-events: none;
+  }
+
+  .heart__line {
+    display: block;
+    width: max-content;
+  }
+
+  .heart__line:empty {
+    display: none;
+  }
+
+  /* The emblem: centered at the bottom point, about 17% of the heart's width. */
+  .heart__emblem {
+    position: absolute;
+    left: 49%;
+    top: 78%;
+    width: 17%;
+    height: auto;
+    transform: translate(-50%, -50%);
+  }
+
+  .screenshot-note {
+    margin-top: var(--space-5);
+  }
+
+  .price {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-3);
+    margin-bottom: var(--space-2);
+  }
+
+  .price .display {
+    margin: 0;
+    font-size: 1.75rem;
+  }
+
+  .price strong.display {
+    font-size: 2.5rem;
+    color: var(--color-accent);
+  }
+
+  .zeffy-item {
+    font-weight: var(--weight-bold);
+  }
+
+  .todo {
+    padding-left: var(--space-5);
+    color: var(--color-text-muted);
+  }
+
+  .todo:empty {
+    display: none;
+  }
+
+  .order-button {
+    width: 100%;
+  }
+
+  @media (min-width: 60rem) {
+    .planner {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .planner__result {
+      position: sticky;
+      top: var(--space-4);
+    }
+  }
+</style>

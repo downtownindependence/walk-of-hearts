@@ -1,0 +1,202 @@
+---
+/*
+ * EMAIL SIGNUP (EmailOctopus)
+ *
+ * Posts to /api/subscribe (functions/api/subscribe.js), the one piece of
+ * this site that talks to EmailOctopus. Same setup as the Hop & Heritage
+ * site. The wording comes from Pages CMS ("Page text" > "Email signup
+ * wording").
+ *
+ * No choice is pre-selected on purpose: people pick whether they want only
+ * Walk of Hearts news or IDA's monthly newsletter too.
+ *
+ * Works only on the live site or a Cloudflare preview. Running the site on
+ * a computer (astro dev) shows the form, but sending it fails. That's
+ * expected.
+ */
+import { page } from '../lib/content';
+
+const { emailSignup } = page;
+---
+
+<div class="signup" id="signup">
+  <h2 class="signup__title">{emailSignup.heading}</h2>
+  <p>{emailSignup.text}</p>
+
+  <form class="signup__form" data-signup novalidate>
+    <div class="signup__names">
+      <div>
+        <label class="field-label" for="su-first">First name</label>
+        <input class="input" id="su-first" name="firstName" type="text" autocomplete="given-name" required />
+      </div>
+      <div>
+        <label class="field-label" for="su-last">Last name <span class="signup__optional">(optional)</span></label>
+        <input class="input" id="su-last" name="lastName" type="text" autocomplete="family-name" />
+      </div>
+    </div>
+
+    <div>
+      <label class="field-label" for="su-email">Email</label>
+      <input class="input" id="su-email" name="email" type="email" autocomplete="email" required />
+    </div>
+
+    <!-- Honeypot: hidden from people and screen readers; bots fill it in. -->
+    <div class="signup__trap" aria-hidden="true">
+      <label for="su-website">Leave this empty</label>
+      <input id="su-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+    </div>
+
+    <fieldset class="signup__choices">
+      <legend class="field-label">What would you like to hear about?</legend>
+      <label class="signup__choice">
+        <input type="radio" name="choice" value="woh_only" required />
+        <span>{emailSignup.eventOnlyLabel}</span>
+      </label>
+      <label class="signup__choice">
+        <input type="radio" name="choice" value="ida_all" />
+        <span>{emailSignup.everythingLabel}</span>
+      </label>
+    </fieldset>
+
+    <button class="button signup__button" type="submit">Sign up</button>
+    <p class="signup__status" role="status" data-signup-status></p>
+  </form>
+  <p class="signup__thanks" data-signup-thanks tabindex="-1" hidden>{emailSignup.thanks}</p>
+</div>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-signup]');
+  if (form) {
+    const status = form.querySelector<HTMLElement>('[data-signup-status]')!;
+    const thanks = document.querySelector<HTMLElement>('[data-signup-thanks]')!;
+    const button = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const data = new FormData(form);
+      const firstName = String(data.get('firstName') ?? '').trim();
+      const email = String(data.get('email') ?? '').trim();
+      const choice = data.get('choice');
+
+      // Plain-language checks before sending.
+      if (!firstName) return say('Please add your first name.', 'su-first');
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return say('Please enter a valid email address.', 'su-email');
+      if (!choice) return say("Please choose what you'd like to hear about.");
+
+      button.disabled = true;
+      status.textContent = 'Signing you up...';
+      try {
+        const response = await fetch('/api/subscribe', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(Object.fromEntries(data)),
+        });
+        const result = await response.json().catch(() => ({}));
+        if (!response.ok) throw new Error(result.error);
+        form.hidden = true;
+        thanks.hidden = false;
+        thanks.focus();
+      } catch (error) {
+        say(
+          (error as Error).message ||
+            "Something went wrong. Try again, or email info@downtownindependence.com and we'll add you.",
+        );
+      } finally {
+        button.disabled = false;
+      }
+    });
+
+    function say(message: string, focusId?: string) {
+      status.textContent = message;
+      if (focusId) document.getElementById(focusId)?.focus();
+    }
+  }
+</script>
+
+<style>
+  .signup {
+    max-width: var(--text-max);
+  }
+
+  .signup__title {
+    font-size: 2.25rem;
+  }
+
+  .signup__form {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .signup__names {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .signup__optional {
+    font-weight: var(--weight-normal);
+    opacity: 0.85;
+  }
+
+  .signup__trap {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+
+  .signup__choices {
+    border: 0;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .signup__choice {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-3);
+    padding: var(--space-3);
+    border: 2px solid currentColor;
+    border-radius: var(--radius);
+    cursor: pointer;
+  }
+
+  .signup__choice input {
+    width: 1.25rem;
+    height: 1.25rem;
+    margin-top: 0.15rem;
+    flex: none;
+    accent-color: var(--color-accent);
+  }
+
+  .signup__choice:has(input:focus-visible) {
+    outline: 3px solid currentColor;
+    outline-offset: 2px;
+  }
+
+  .signup__button {
+    justify-self: start;
+  }
+
+  .signup__status:empty {
+    display: none;
+  }
+
+  .signup__status,
+  .signup__thanks {
+    font-weight: var(--weight-semibold);
+    margin: 0;
+  }
+
+  .signup__thanks {
+    font-size: var(--text-lg);
+  }
+
+  @media (min-width: 30rem) {
+    .signup__names {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+</style>

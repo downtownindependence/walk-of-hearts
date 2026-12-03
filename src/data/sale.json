@@ -1,0 +1,17 @@
+{
+  "saleStatus": "on-sale",
+  "heartsLeft": null,
+  "orderCloseDate": "2027-01-08",
+  "displayStart": "2027-02-01",
+  "displayEnd": "2027-02-28",
+  "pickupDays": "",
+  "pickupLocation": "",
+  "zeffyUrl": "https://www.zeffy.com/en-US/ticketing/walk-of-hearts--2027",
+  "prices": {
+    "classicSingle": 40,
+    "classicDouble": 75,
+    "dedicationSingle": 55,
+    "dedicationDouble": 90,
+    "keep": 15
+  }
+}

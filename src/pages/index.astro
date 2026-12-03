@@ -1,0 +1,50 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import DeadlineBar from '../components/DeadlineBar.astro';
+import Hero from '../components/Hero.astro';
+import HowItWorks from '../components/HowItWorks.astro';
+import ChooseHeart from '../components/ChooseHeart.astro';
+import Planner from '../components/Planner.astro';
+import OrderSection from '../components/OrderSection.astro';
+import WhyItMatters from '../components/WhyItMatters.astro';
+import KeepPickup from '../components/KeepPickup.astro';
+import Faq from '../components/Faq.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import StickyOrderBar from '../components/StickyOrderBar.astro';
+import { isSelling, sale } from '../lib/content';
+import { PRICE_RANGE } from '../config/hearts';
+import { buildStructuredData } from '../lib/seo';
+
+const title = 'Walk of Hearts 2027 | Downtown Independence, Oregon';
+
+const closeDate = sale.orderCloseDate
+  ? new Date(`${sale.orderCloseDate}T12:00:00Z`).toLocaleDateString('en-US', {
+      timeZone: 'UTC',
+      month: 'long',
+      day: 'numeric',
+      year: 'numeric',
+    })
+  : undefined;
+const description =
+  `Put a personalized heart on a lamp post in downtown Independence, Oregon this ` +
+  `Valentine's season. Hearts from $${PRICE_RANGE.low}.` +
+  (closeDate ? ` Orders close ${closeDate}.` : '');
+
+const jsonLd = buildStructuredData({ description, site: Astro.site! });
+---
+
+<BaseLayout title={title} description={description} jsonLd={jsonLd}>
+  <DeadlineBar />
+  <Hero />
+  <main id="main">
+    <HowItWorks />
+    <ChooseHeart />
+    {isSelling && <Planner />}
+    {isSelling && <OrderSection />}
+    <WhyItMatters />
+    <KeepPickup />
+    <Faq />
+  </main>
+  <SiteFooter />
+  {isSelling && <StickyOrderBar />}
+</BaseLayout>

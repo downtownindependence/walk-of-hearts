@@ -1,0 +1,40 @@
+{
+  "questions": [
+    {
+      "question": "How long can my message be?",
+      "answer": "Each side has three lines. Line 1 fits 5 characters, line 2 fits 9, and line 3 fits 8. Line 1 is required; lines 2 and 3 are optional. Spaces count as characters, and the heart <3 counts as one."
+    },
+    {
+      "question": "What characters can I use?",
+      "answer": "Letters A to Z, numbers 0 to 9, spaces, & ! ? ' and the heart <3. Every heart prints in capital letters. Accents and emoji (other than a heart) can't be printed."
+    },
+    {
+      "question": "What's the difference between Classic and Dedication hearts?",
+      "answer": "A Dedication heart adds an emblem next to your message: a paw print for a pet, rings for love, or a dove in memory. A Classic heart is just your message."
+    },
+    {
+      "question": "What does double-sided mean?",
+      "answer": "A double-sided heart has a message on both sides, so people see it coming and going. The two sides can say different things."
+    },
+    {
+      "question": "Can I order more than one heart?",
+      "answer": "Yes. Choose as many as you like in Zeffy, and a set of message boxes appears for each heart."
+    },
+    {
+      "question": "Why should I screenshot my heart before I order?",
+      "answer": "Zeffy's receipt won't show your message, so a screenshot from the planner is your record of what you ordered."
+    },
+    {
+      "question": "Zeffy is asking me for a tip. Do I have to pay it?",
+      "answer": "No. Zeffy is free for nonprofits and asks buyers for an optional tip. You can change the tip to $0. Your heart price goes to IDA either way."
+    },
+    {
+      "question": "When will the hearts be up?",
+      "answer": "Coming soon."
+    },
+    {
+      "question": "Can I get a refund?",
+      "answer": "Coming soon."
+    }
+  ]
+}

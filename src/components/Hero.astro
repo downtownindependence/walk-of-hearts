@@ -1,0 +1,159 @@
+---
+import { isSelling, page, sale, formatDate } from '../lib/content';
+import { IMAGES } from '../config/design';
+
+const closes = formatDate(sale.orderCloseDate);
+const closeLine = closes ? ` Orders close ${closes}.` : '';
+const left = sale.heartsLeft;
+const leftText =
+  left !== undefined && left > 0 ? `${left} ${left === 1 ? 'heart' : 'hearts'} left` : undefined;
+
+// The status line follows the sale status in Pages CMS.
+const statusLine = {
+  'coming-soon': 'Hearts go on sale soon. Sign up below to hear first.',
+  'on-sale': leftText ? `On sale now. ${leftText}.` : undefined,
+  'almost-gone': `Almost gone!${leftText ? ` Only ${leftText}.` : ''}${closeLine}`,
+  'sold-out': 'Sold out! Thank you for filling downtown with hearts.',
+  closed: 'Orders are closed for 2027. Thank you to everyone who ordered a heart!',
+}[sale.saleStatus];
+---
+
+<header class="hero" id="hero">
+  <div class="wrap hero__inner">
+    <div class="hero__text">
+      <!-- Both lines are one heading, so search engines read
+           "Walk of Hearts, Independence, Oregon · February 2027". -->
+      <h1 class="hero__heading">
+        <span class="hero__title">{page.hero.title}</span>
+        <span class="hero__subtitle">{page.hero.subtitle}</span>
+      </h1>
+      <p class="hero__lead">{page.hero.supportingLine}</p>
+      {statusLine && <p class="hero__status">{statusLine}</p>}
+
+      {
+        isSelling ? (
+          <div class="hero__actions">
+            <a class="button" href="#plan">{page.hero.buttonLabel}</a>
+            <a class="hero__zeffy-link" href={sale.zeffyUrl}>{page.hero.zeffyLinkText}</a>
+          </div>
+        ) : (
+          <div class="hero__actions">
+            <a class="button" href="#signup">
+              {sale.saleStatus === 'coming-soon' ? 'Get an email when hearts go on sale' : 'Hear about next year'}
+            </a>
+          </div>
+        )
+      }
+    </div>
+
+    <picture class="hero__art">
+      <source srcset={`${IMAGES.lamppost}.webp`} type="image/webp" />
+      <img
+        src={`${IMAGES.lamppost}.png`}
+        alt="Illustration of a downtown Independence lamppost with two red hearts hanging from it"
+        width="1300"
+        height="3140"
+        fetchpriority="high"
+      />
+    </picture>
+  </div>
+</header>
+
+<style>
+  .hero {
+    border-bottom: var(--rule);
+    padding-top: var(--space-7);
+    overflow: hidden;
+  }
+
+  .hero__inner {
+    display: grid;
+    gap: var(--space-6);
+  }
+
+  .hero__heading {
+    margin-bottom: var(--space-5);
+    letter-spacing: normal;
+    text-transform: none;
+  }
+
+  .hero__title {
+    display: block;
+    font-family: var(--font-script);
+    font-size: var(--text-title);
+    line-height: 0.95;
+    color: var(--color-accent);
+    /* Script letters lean past the box; give them room. */
+    padding-right: 0.1em;
+  }
+
+  .hero__subtitle {
+    display: block;
+    margin-top: var(--space-4);
+    font-family: var(--font-display);
+    font-size: clamp(1rem, 4.4vw, 2.125rem);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--color-text);
+  }
+
+  .hero__lead {
+    max-width: 34rem;
+  }
+
+  .hero__status {
+    font-weight: var(--weight-bold);
+    color: var(--color-accent-dark);
+  }
+
+  .hero__actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-4);
+    margin-top: var(--space-5);
+  }
+
+  .hero__zeffy-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap-min);
+    font-weight: var(--weight-semibold);
+    color: var(--color-text);
+  }
+
+  .hero__art img {
+    width: 60%;
+    max-width: 18rem;
+    height: auto;
+    margin-inline: auto;
+  }
+
+  @media (min-width: 48rem) {
+    .hero {
+      padding-top: var(--space-8);
+    }
+
+    .hero__inner {
+      grid-template-columns: 1.15fr 1fr;
+      align-items: end;
+    }
+
+    .hero__subtitle {
+      font-size: clamp(1.25rem, 2.6vw, 2.125rem);
+      letter-spacing: var(--tracking-wide);
+    }
+
+    .hero__text {
+      align-self: center;
+      padding-bottom: var(--space-7);
+    }
+
+    /* The lamppost stands on the bottom edge of the hero. */
+    .hero__art img {
+      width: auto;
+      max-width: 100%;
+      max-height: 640px;
+    }
+  }
+</style>

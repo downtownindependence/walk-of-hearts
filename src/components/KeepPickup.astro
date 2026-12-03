@@ -1,0 +1,52 @@
+---
+import Section from './Section.astro';
+import { COMING_SOON, displayDates, page, sale } from '../lib/content';
+
+const details = [
+  { label: 'Hearts on display', value: displayDates() },
+  { label: 'Pickup days', value: sale.pickupDays },
+  { label: 'Pickup location', value: sale.pickupLocation },
+];
+---
+
+<Section id="keep" title="Keep Your Heart and pickup" alt>
+  <p class="section__intro">{page.keepAndPickup.text}</p>
+  <dl class="details">
+    {
+      details.map((detail) => (
+        <div class="details__row">
+          <dt>{detail.label}</dt>
+          <dd class:list={[!detail.value && 'muted']}>{detail.value ?? COMING_SOON}</dd>
+        </div>
+      ))
+    }
+  </dl>
+</Section>
+
+<style>
+  .details {
+    margin: var(--space-5) 0 0;
+    max-width: var(--text-max);
+  }
+
+  .details__row {
+    border-top: var(--rule);
+    padding-block: var(--space-3);
+  }
+
+  .details dt {
+    font-weight: var(--weight-bold);
+  }
+
+  .details dd {
+    margin: 0;
+  }
+
+  @media (min-width: 40rem) {
+    .details__row {
+      display: grid;
+      grid-template-columns: 12rem 1fr;
+      gap: var(--space-4);
+    }
+  }
+</style>

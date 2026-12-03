@@ -1,0 +1,166 @@
+---
+import Section from './Section.astro';
+import { page, sale } from '../lib/content';
+import { IMAGES } from '../config/design';
+
+const { prices } = sale;
+const { classicCard, dedicationCard, keepCard } = page;
+
+// The example hearts are part of the design. Each description says the
+// example message and emblem, for people using screen readers.
+const dedicationHearts = [
+  {
+    src: IMAGES.heartPet,
+    alt: 'Red heart reading GOOD BOY OTIS with a white paw print at the bottom',
+    caption: dedicationCard.petCaption,
+  },
+  {
+    src: IMAGES.heartLove,
+    alt: 'Red heart reading MASON & CHLOE with white rings at the bottom',
+    caption: dedicationCard.loveCaption,
+  },
+  {
+    src: IMAGES.heartMemory,
+    alt: 'Red heart reading WE MISS YOU MOM with a white dove at the bottom',
+    caption: dedicationCard.memoryCaption,
+  },
+];
+---
+
+<Section id="choose" title="Pick your heart">
+  <div class="choose">
+    <article class="card heart-card">
+      <picture>
+        <source srcset={`${IMAGES.heartClassic}.webp`} type="image/webp" />
+        <img
+          class="heart-card__main"
+          src={`${IMAGES.heartClassic}.png`}
+          alt="Red heart reading HAPPY 50TH GRAMS"
+          width="1200"
+          height="1200"
+          loading="lazy"
+        />
+      </picture>
+      <h3>{classicCard.title}</h3>
+      <p class="price display">${prices.classicSingle} one side · ${prices.classicDouble} double-sided</p>
+      <p>{classicCard.text}</p>
+      <figure class="double">
+        <picture>
+          <source srcset={`${IMAGES.heartDoubleSided}.webp`} type="image/webp" />
+          <img
+            src={`${IMAGES.heartDoubleSided}.png`}
+            alt="Two sides of one heart: HAPPY 50TH GRAMS on side 1 and XOXO GRANDMA on side 2"
+            width="1640"
+            height="1220"
+            loading="lazy"
+          />
+        </picture>
+        <figcaption>{classicCard.doubleCaption}</figcaption>
+      </figure>
+    </article>
+
+    <article class="card heart-card heart-card--wide">
+      <ul class="examples">
+        {
+          dedicationHearts.map((heart) => (
+            <li>
+              <figure>
+                <picture>
+                  <source srcset={`${heart.src}.webp`} type="image/webp" />
+                  <img src={`${heart.src}.png`} alt={heart.alt} width="1200" height="1200" loading="lazy" />
+                </picture>
+                <figcaption class="display">{heart.caption}</figcaption>
+              </figure>
+            </li>
+          ))
+        }
+      </ul>
+      <h3>{dedicationCard.title}</h3>
+      <p class="price display">
+        ${prices.dedicationSingle} one side · ${prices.dedicationDouble} double-sided
+      </p>
+      <p>{dedicationCard.text}</p>
+    </article>
+  </div>
+
+  <p class="note keep-note">
+    <strong class="display keep-note__title">{keepCard.title} +${prices.keep}</strong>
+    {keepCard.text}
+  </p>
+</Section>
+
+<style>
+  .choose {
+    display: grid;
+    gap: var(--space-5);
+  }
+
+  .heart-card h3 {
+    font-size: clamp(2rem, 4vw, 2.5rem);
+    margin: var(--space-4) 0 var(--space-2);
+  }
+
+  .heart-card__main {
+    width: min(70%, 16rem);
+    margin-inline: auto;
+  }
+
+  /* Red on deep paper needs large text to pass contrast; League Gothic at 26px+. */
+  .price {
+    color: var(--color-accent);
+    font-size: 1.75rem;
+    margin-bottom: var(--space-3);
+  }
+
+  .double {
+    margin: var(--space-4) 0 0;
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  .double img {
+    width: 9rem;
+    flex: none;
+  }
+
+  .double figcaption {
+    font-size: var(--text-sm);
+  }
+
+  .examples {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-3);
+  }
+
+  .examples figure {
+    margin: 0;
+    text-align: center;
+  }
+
+  .examples figcaption {
+    font-size: 1.25rem;
+    margin-top: var(--space-1);
+  }
+
+  .keep-note {
+    margin: var(--space-5) 0 0;
+  }
+
+  .keep-note__title {
+    color: var(--color-accent-dark);
+    font-size: 1.5rem;
+    margin-right: var(--space-2);
+  }
+
+  @media (min-width: 48rem) {
+    .choose {
+      grid-template-columns: 1fr 1.8fr;
+      align-items: stretch;
+    }
+  }
+</style>

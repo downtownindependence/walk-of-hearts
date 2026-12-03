@@ -1,0 +1,48 @@
+# Walk of Hearts 2027 (hearts.downtownindependence.com)
+
+Read this file first in every session. See README.md for where things live.
+
+## Who you're working with
+- Sydney, IDA board member (marketing and communications). NOT a developer. Plain language, small steps.
+- Before anything Sydney has to click outside the terminal (GitHub, Cloudflare, Pages CMS, Zeffy, EmailOctopus), give exact click-by-click steps and wait. If unsure what a screen looks like, ask for a screenshot.
+- NEVER use em dashes anywhere: page copy, comments, commit messages, replies.
+
+## Setup (same as ida-holidays, decided)
+- Astro static site, Cloudflare Pages, Pages CMS. Repo name: walk-of-hearts, under the IDA GitHub account (downtownindependence). Sydney's Mac's main GitHub login is performxpt, which can't push to IDA repos; push as downtownindependence (see ../ida-holidays/CLAUDE.md for how that repo does it).
+- Every push to main rebuilds the live site.
+
+## Rules that must not drift
+- `src/config/hearts.ts` is the single source for line limits (5, 9, 8), allowed characters, emblems, Zeffy item names and prices, and Zeffy question labels. It is deliberately NOT in `.pages.yml`.
+- The planner and the phase 2 checker both use `src/lib/message.ts`. Change rules there, never in a component. Run `npm test` after any change.
+- The Zeffy button links to the Zeffy page in the same tab. Never embed Zeffy.
+- The planner stores nothing and sends nothing.
+
+## Decisions so far (Dec 3, 2026)
+- Planner adds a "Keep my heart (+$15)" checkbox for double-sided hearts, so it can name the right Keep It item. Sydney approved the plan.
+- Preview shows <3 as a heart symbol. Copy buttons copy "<3" as typed, since that's what goes into Zeffy.
+- Blank CMS fields (display dates, pickup, refund) show "Coming soon".
+
+## Visual design (Dec 3, 2026)
+- Design source: `graphics/` in this repo. The designer's note says to leave it there; it's what we update from. Their note is graphics/"Claude Code prompt - hearts page design.md", next to the IDA House Style Guide. To update artwork: copy graphics/website/* into public/images/hearts/ (and graphics/emblems-for-printer/svg-black/* into public/images/hearts/emblems/black/).
+- An older copy unzipped from Downloads sits in Desktop/IDA/Walk of Hearts design. Its pictures are pixel-identical to graphics/ (graphics/ files only add embedded content credentials). Safe for Sydney to delete.
+- Emblem style letter (A, the Bold set) is one value in src/config/design.ts. Black emblem copies in emblems/black are for the light-background choice buttons.
+- Fonts via Fontsource: Kaushan Script, League Gothic, Libre Franklin. Exactly three.
+- Sydney's calls on conflicts between the note and her brief:
+  - H1 combines both: script "Walk of Hearts" plus "Independence, Oregon · February 2027" inside one H1.
+  - Main hero button "GET YOUR HEART" scrolls to the planner; a small link goes straight to Zeffy. The phone sticky bar also goes to the planner and hides while the planner is on screen.
+  - Google title and description stay as in her brief (fixed in src/pages/index.astro). Facebook/text previews use the designer's wording (CMS "Link preview wording") and woh-share-image.png.
+  - Email signup reuses Hop & Heritage's built-in form: functions/api/subscribe.js, tags "Walk of Hearts" and "Walk of Hearts 2027", EventOnly value "Walk of Hearts". The holiday site never had EmailOctopus code.
+- Preview: blank heart image, Kaushan white caps rotated -9deg, all lines shrink together, emblem at 78% down / 17% wide, Side 1 / Side 2 switch.
+- Display dates set to Feb 1 to 28, 2027 (style guide: hearts hang all February).
+
+## Waiting on Sydney
+- EmailOctopus: add a "Walk of Hearts" choice to the list's EventOnly field, and put EMAILOCTOPUS_API_KEY and EMAILOCTOPUS_LIST_ID in the Cloudflare Pages project's environment variables (same values as Hop & Heritage). Sydney does this herself; never handle the key.
+- Confirm contact email (info@downtownindependence.com for now) and footer links.
+- Pickup details, refund policy, hearts left.
+- Optional real photo for "Why it matters".
+
+## Phase 2: order checker at /checker (before Jan 4, 2027)
+Not linked, noindex, blocked in robots.txt (already), no analytics, all in the browser. Needs a sample Zeffy CSV export from Sydney first. See the original brief in this session's history for the full list of checks and the three CSV downloads.
+
+## Development
+Start the dev server in the background: `astro dev --background`. Manage it with `astro dev stop`, `astro dev status`, `astro dev logs`.
