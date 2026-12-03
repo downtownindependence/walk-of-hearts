@@ -10,6 +10,7 @@ Read this file first in every session. See README.md for where things live.
 ## Setup (same as ida-holidays, decided)
 - Astro static site, Cloudflare Pages, Pages CMS. Repo name: walk-of-hearts, under the IDA GitHub account (downtownindependence). Sydney's Mac's main GitHub login is performxpt, which can't push to IDA repos; push as downtownindependence (see ../ida-holidays/CLAUDE.md for how that repo does it).
 - Every push to main rebuilds the live site.
+- Live since Dec 3, 2026: Cloudflare Pages project walk-of-hearts (the "legacy Pages" flow, not Workers, because the signup is a Pages Function), NODE_VERSION 24.15.0 (Astro needs 22.23.4 or newer). Custom domain via a CNAME in Wix DNS: hearts to walk-of-hearts.pages.dev. Pages CMS reaches the repo because the Pages CMS GitHub app's repository access now lists walk-of-hearts next to ida-holidays.
 
 ## Rules that must not drift
 - `src/config/hearts.ts` is the single source for line limits (5, 9, 8), allowed characters, emblems, Zeffy item names and prices, and Zeffy question labels. It is deliberately NOT in `.pages.yml`.
