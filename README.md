@@ -92,7 +92,7 @@ It only works on the live site or a Cloudflare preview, not with
 - Framework preset: Astro
 - Build command: `npm run build`
 - Build output directory: `dist`
-- Environment variable: `NODE_VERSION` = `22.22.0`
+- Environment variable: `NODE_VERSION` = `24.15.0` (Astro needs 22.23.4 or newer; this matches the Mac it was built on)
 
 ## Phase 2: order checker
 
