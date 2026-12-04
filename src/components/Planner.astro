@@ -20,13 +20,13 @@ import {
   ZEFFY_QUESTIONS,
   findZeffyItem,
 } from '../config/hearts';
-import { emblemImage, IMAGES } from '../config/design';
+import { emblemImage, emblemPreview, IMAGES, type EmblemPreview } from '../config/design';
 
 const sides = [1, 2] as const;
 const startItem = findZeffyItem({ sides: 1, emblem: false, keep: false });
 
 // White emblems for the preview heart, handed to the script below.
-const previewEmblems = Object.fromEntries(EMBLEMS.map((emblem) => [emblem, emblemImage(emblem)]));
+const previewEmblems = Object.fromEntries(EMBLEMS.map((emblem) => [emblem, emblemPreview(emblem)]));
 ---
 
 <DeadlineBar />
@@ -222,7 +222,7 @@ const previewEmblems = Object.fromEntries(EMBLEMS.map((emblem) => [emblem, emble
     const itemEl = planner.querySelector<HTMLElement>('[data-item]')!;
     const todoEl = planner.querySelector<HTMLElement>('[data-todo]')!;
     const sideToggle = planner.querySelector<HTMLElement>('[data-side-toggle]')!;
-    const emblemImages: Record<string, string> = JSON.parse(planner.dataset.emblemImages ?? '{}');
+    const emblemImages: Record<string, EmblemPreview> = JSON.parse(planner.dataset.emblemImages ?? '{}');
 
     /** Which side the preview shows (only matters for double-sided hearts). */
     let previewSide = 1;
@@ -425,9 +425,13 @@ const previewEmblems = Object.fromEntries(EMBLEMS.map((emblem) => [emblem, emble
 
       // The emblem sits at the bottom point and never moves the message.
       const emblemEl = preview.querySelector<HTMLImageElement>('[data-preview-emblem]')!;
-      const emblemSrc = emblem && emblem !== NO_EMBLEM ? emblemImages[emblem] : undefined;
-      if (emblemSrc) {
-        if (emblemEl.getAttribute('src') !== emblemSrc) emblemEl.src = emblemSrc;
+      const emblemArt = emblem && emblem !== NO_EMBLEM ? emblemImages[emblem] : undefined;
+      const emblemSrc = emblemArt?.src;
+      if (emblemArt) {
+        if (emblemEl.getAttribute('src') !== emblemArt.src) emblemEl.src = emblemArt.src;
+        // Each emblem's size and spot match the designer's example heart.
+        emblemEl.style.top = `${emblemArt.top}%`;
+        emblemEl.style.width = `${emblemArt.width}%`;
         emblemEl.hidden = false;
       } else {
         emblemEl.hidden = true;
@@ -683,12 +687,15 @@ const previewEmblems = Object.fromEntries(EMBLEMS.map((emblem) => [emblem, emble
     display: none;
   }
 
-  /* The emblem: centered at the bottom point, about 17% of the heart's width. */
+  /*
+   * The emblem: centered near the bottom point. The script sets each
+   * emblem's exact spot and width from src/config/design.ts.
+   */
   .heart__emblem {
     position: absolute;
     left: 49%;
-    top: 78%;
-    width: 17%;
+    top: 75%;
+    width: 14%;
     height: auto;
     transform: translate(-50%, -50%);
   }

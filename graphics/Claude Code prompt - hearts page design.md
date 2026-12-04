@@ -13,16 +13,16 @@ Files:
 - `woh-lamppost` : hero illustration (tall, transparent background)
 - `woh-heart-classic` : Classic heart example
 - `woh-heart-double-sided` : two hearts showing side 1 and side 2
-- `woh-heart-pet`, `woh-heart-love`, `woh-heart-memory` : the three Dedication hearts (paw, rings, dove)
+- `woh-heart-family`, `woh-heart-love`, `woh-heart-memory` : the three Dedication hearts (house, rings, dove)
 - `woh-heart-blank` : empty heart for the live message preview
-- `emblems/woh-emblem-{paw|ring|dove}-{A|B|C}.svg` : white emblems for the live preview. Use the `-A` versions for now and put the letter in one config value so I can swap styles later.
+- `emblems/` : white emblems for the live preview. Use `woh-emblem-ring-A.svg` (love), `woh-emblem-dove-A.svg` (in memory of) and `woh-emblem-house-A.svg` (family). Put the family emblem file name in one config value, because we may switch it to `woh-emblem-pine-D.svg`.
 - `woh-wordmark` : "Walk of Hearts / Independence, Oregon" lockup as an image (for places where live fonts aren't practical)
 - `woh-share-image.png` : 1200x630 link preview image
 
 ## 2. Fonts
 
 Self-host with Fontsource (npm): `@fontsource/kaushan-script`, `@fontsource/league-gothic`, `@fontsource/libre-franklin` (weights 400, 600, 700, 800). Exactly three fonts, no others.
-- **Kaushan Script** = the "heart voice." Use it for the "Walk of Hearts" title and for message text in the live preview. Messages always display ALL CAPS (the printer prints all caps).
+- **Kaushan Script** = the "heart voice." Use it for the "Walk of Hearts" title and for message text in the live preview. Show messages exactly as the buyer types them, upper and lower case. Never force them to all caps.
 - **League Gothic** = headlines, section labels, prices, dates, buttons. Always uppercase, letter-spacing about 0.04em to 0.12em.
 - **Libre Franklin** = everything else (body, form labels, help text). 17px to 18px body on desktop, line-height 1.55.
 
@@ -56,10 +56,10 @@ Page background is `--paper`. No pure white page backgrounds and no gradients.
 2. **Hero:** two columns on desktop. Left: "Walk of Hearts" in Kaushan Script, `--heart-red`, very large (clamp(64px, 9vw, 132px)), line-height 0.95. Under it, "INDEPENDENCE, OREGON · FEBRUARY 2027" in League Gothic, `--ink`. Then one or two sentences of body copy from the CMS, then the main button ("GET YOUR HEART") that scrolls to the order form. Right: `woh-lamppost`, max-height about 640px, sitting on the bottom of the hero. On mobile, stack it: title, text, button, then the lamppost at about 60% width, centered.
 3. **Pick your heart:** two cards side by side (stacked on mobile).
    - Classic: `woh-heart-classic` image, "CLASSIC HEART" label, prices $40 one side / $75 double-sided, short description. Show `woh-heart-double-sided` small under it with the caption "Double-sided: a different message on each side."
-   - Dedication: the three images `woh-heart-pet`, `woh-heart-love`, `woh-heart-memory` in a row, "DEDICATION HEART" label, prices $55 one side / $90 double-sided, captions "For a pet", "For love", "In memory of", and a line saying the emblem sits at the bottom of the heart and buyers choose one emblem per side.
+   - Dedication: the three images `woh-heart-family`, `woh-heart-love`, `woh-heart-memory` in a row, "DEDICATION HEART" label, prices $55 one side / $90 double-sided, captions "For family", "For love", "In memory of", and a line saying the emblem sits at the bottom of the heart and buyers choose one emblem per side.
    - Under both cards, a slim note for the add-on: "KEEP YOUR HEART +$15 (double-sided only). Pick it up downtown after February. We'll email pickup days."
    If prices or copy already exist in the CMS, pull from there instead of hardcoding.
-4. **Order form + live preview:** keep the form exactly as it works now. Restyle the inputs: 2px `--ink` border, 4px radius, `--white` background, Libre Franklin 18px, `--heart-red` focus ring. The live preview uses `woh-heart-blank` as the heart, with the buyer's message on top in Kaushan Script, white, ALL CAPS, centered, rotated about -9deg. Every line on a heart is the same font size: if any line is too wide to fit, shrink the whole message together (all lines by the same amount), never one line on its own. The message looks exactly the same whether or not there is an emblem. When a Dedication emblem is chosen, show the matching white emblem SVG at the bottom point of the heart, centered horizontally, about 17% of the heart's width, with its center about 78% of the way down the heart. The emblem never moves or resizes the message. For double-sided hearts, show a "SIDE 1 / SIDE 2" toggle above the preview.
+4. **Order form + live preview:** keep the form exactly as it works now. Restyle the inputs: 2px `--ink` border, 4px radius, `--white` background, Libre Franklin 18px, `--heart-red` focus ring. The live preview uses `woh-heart-blank` as the heart, with the buyer's message on top in Kaushan Script, white, exactly as typed (no forced caps), centered, rotated about -9deg. Every line on a heart is the same font size: if any line is too wide to fit, shrink the whole message together (all lines by the same amount), never one line on its own. The message looks exactly the same whether or not there is an emblem. When a Dedication emblem is chosen, show the matching white emblem SVG at the bottom point of the heart, centered horizontally, about 17% of the heart's width, with its center about 78% of the way down the heart. The emblem never moves or resizes the message. For double-sided hearts, show a "SIDE 1 / SIDE 2" toggle above the preview.
 5. **Footer.**
 
 ## 6. Details

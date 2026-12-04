@@ -15,7 +15,7 @@ Running list of design decisions. Started December 2026 with Walk of Hearts. Thi
 - Walk of Hearts program color: Heart Red #C1272D (matched to the real printed hearts), pressed #9E1C23.
 
 ## Type (three fonts, never more)
-- Kaushan Script: the "heart voice" for Walk of Hearts titles and message mockups. Messages always ALL CAPS, because the printer prints all caps.
+- Kaushan Script: the "heart voice" for Walk of Hearts titles and message mockups. Messages are shown as typed, in normal upper and lower case. No all caps.
 - League Gothic: headlines, dates, prices, buttons. Always uppercase and letter-spaced.
 - Libre Franklin: body text and forms.
 - Open question: is Kaushan Walk of Hearts only, or IDA-wide? League Gothic and Libre Franklin are candidates for IDA-wide.
@@ -28,7 +28,8 @@ Running list of design decisions. Started December 2026 with Walk of Hearts. Thi
 ## Walk of Hearts
 - The real heart is the hero. Every graphic shows the actual deep red heart with white script lettering, hanging on an Independence lamppost. No cartoon hearts, no stock photos.
 - Wordmark: "Walk of Hearts" in Kaushan Script, Heart Red, over "INDEPENDENCE, OREGON" in League Gothic.
-- Dedication emblems: white, single color, at the bottom point of the heart. The message looks exactly like a Classic heart; the emblem never changes it. Chosen set: Bold (paw-A, ring-A, dove-A).
+- Dedication emblems: white, single color, at the bottom point of the heart. The message looks exactly like a Classic heart; the emblem never changes it. Dedications are Family, Love and In Memory Of (Pet was dropped Dec 2026). Chosen set: Bold. Love = ring-A, In Memory Of = dove-A, Family = house-A or pine-D (Cindy deciding). No paw anywhere.
+- Example graphics use the rings (or dove) for dedication hearts; the family emblem appears only on the Family Dedication heart.
 - Messages: all lines on a heart are the same size. If a line is too long, the whole message shrinks together.
 - Print formats: 11x17 poster with QR, plus a 5.5x8.5 counter card (prints 2-up on letter, fits half-letter acrylic stands).
 - Dates on everything: sales close January 8; hearts hang all of February; pickup days are emailed to buyers, not printed.
