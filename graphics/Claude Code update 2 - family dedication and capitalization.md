@@ -5,7 +5,7 @@ Design update for the Walk of Hearts page. Please tell me your plan in plain lan
 2. **The Pet dedication is now Family.** Everywhere the page shows the dedication options, change Pet to Family:
    - Caption "For a pet" becomes "For family".
    - The image `woh-heart-pet` becomes `woh-heart-family`.
-   - The emblem for this option in the live preview is `emblems/woh-emblem-house-A.svg`. Keep the family emblem file name in one config value, because we may switch it to `woh-emblem-pine-D.svg`.
+   - The emblem for this option in the live preview is `emblems/woh-emblem-pine-D.svg` (three fir trees). Keep the family emblem file name in one config value, because we may switch it to `woh-emblem-house-A.svg`.
    - Update any CMS copy or alt text that mentions a pet or a paw.
 
    **Before you change anything the order form submits** (option values, field names, what gets sent to Zeffy, or what lands in the order spreadsheet), stop and list for me every place the word "pet" is used in the form and order flow. I need to check that against Zeffy and the printer spreadsheet first.
