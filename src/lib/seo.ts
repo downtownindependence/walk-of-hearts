@@ -4,6 +4,7 @@
  * Built from the Pages CMS content, so it stays current on its own.
  */
 import { PRICE_RANGE, ZEFFY_ITEMS } from '../config/hearts';
+import { IMAGES } from '../config/design';
 import { page, sale, type SaleStatus } from './content';
 
 /** What search engines are told about whether hearts can be bought. */
@@ -42,6 +43,8 @@ export function buildStructuredData({ description, site }: { description: string
     name: 'Walk of Hearts 2027',
     description,
     url: pageUrl,
+    // The designer's link preview picture, as a full address.
+    image: new URL(IMAGES.shareImage, site).toString(),
     eventStatus: 'https://schema.org/EventScheduled',
     eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
     location: {

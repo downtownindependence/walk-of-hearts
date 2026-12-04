@@ -23,6 +23,15 @@ Read this file first in every session. See README.md for where things live.
 - Preview shows <3 as a heart symbol. Copy buttons copy "<3" as typed, since that's what goes into Zeffy.
 - Blank CMS fields (display dates, pickup, refund) show "Coming soon".
 
+## Changes after the live-site review (Dec 4, 2026)
+- Accented letters (É, Ñ, Ü, Ç, Ö and any A to Z with accent marks) are ALLOWED, kept, and shown in capitals. Each counts as one character. This replaces the original brief's "José is flagged". Set by ACCENTED_LETTERS_ALLOWED in src/config/hearts.ts. Letters like Ø, ß or other alphabets are still blocked.
+- Every heart emoji becomes <3, including ❤️ (heart plus an invisible variation mark) and fire/bandage hearts. Leftover variation marks are stripped, because some phone keyboards send them as a separate key press.
+- The planner shows every note on a line at once.
+- Phones: the preview sits above the message boxes and stays pinned while typing; editing a side 2 box switches the preview to side 2.
+- FAQ answers can use {display dates}, filled from the display dates in "Sale, dates and prices" ("Coming soon." if blank).
+- 404 page at src/pages/404.astro, wording in Pages CMS ("Page not found wording"). Pages with noindex get no canonical link.
+- Event JSON-LD includes the share image. "501(c)(3)" is kept on one line with word joiners (keepTogether in src/lib/content.ts).
+
 ## Visual design (Dec 3, 2026)
 - Design source: `graphics/` in this repo. The designer's note says to leave it there; it's what we update from. Their note is graphics/"Claude Code prompt - hearts page design.md", next to the IDA House Style Guide. To update artwork: copy graphics/website/* into public/images/hearts/ (and graphics/emblems-for-printer/svg-black/* into public/images/hearts/emblems/black/).
 - An older copy unzipped from Downloads sits in Desktop/IDA/Walk of Hearts design. Its pictures are pixel-identical to graphics/ (graphics/ files only add embedded content credentials). Safe for Sydney to delete.
@@ -43,7 +52,7 @@ Read this file first in every session. See README.md for where things live.
 - Optional real photo for "Why it matters".
 
 ## Phase 2: order checker at /checker (before Jan 4, 2027)
-Not linked, noindex, blocked in robots.txt (already), no analytics, all in the browser. Needs a sample Zeffy CSV export from Sydney first. See the original brief in this session's history for the full list of checks and the three CSV downloads.
+Not linked, noindex, blocked in robots.txt (already), no analytics, all in the browser. Needs a sample Zeffy CSV export from Sydney first. See the original brief in this session's history for the full list of checks and the three CSV downloads, with one change: accented letters are allowed and must NOT be flagged (Dec 4, 2026). The checker uses checkLine and checkHeart from src/lib/message.ts, which already allow them.
 
 ## Development
 Start the dev server in the background: `astro dev --background`. Manage it with `astro dev stop`, `astro dev status`, `astro dev logs`.

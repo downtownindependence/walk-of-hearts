@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import Section from './Section.astro';
-import { page, whyPhoto } from '../lib/content';
+import { keepTogether, page, whyPhoto } from '../lib/content';
 
 const { text, year, heartsSold, amountRaised } = page.whyItMatters;
 const money = (amount: number) =>
@@ -12,7 +12,7 @@ const showStats = heartsSold !== undefined || amountRaised !== undefined;
 <Section id="why" title="Why it matters">
   <div class:list={['why', whyPhoto && 'why--photo']}>
     <div>
-      <p class="section__intro">{text}</p>
+      <p class="section__intro">{keepTogether(text)}</p>
       {
         showStats && (
           <dl class="stats" aria-label={year ? `Walk of Hearts ${year}` : 'Last year'}>

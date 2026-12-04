@@ -24,12 +24,20 @@ export const LINE_REQUIRED = [true, false, false] as const;
 /** The heart symbol. Typed as < and 3, it prints as one character. */
 export const HEART_TOKEN = '<3';
 
-/** Punctuation the printer can do, besides A to Z, 0 to 9, space and <3. */
+/** Punctuation the printer can do, besides letters, 0 to 9, space and <3. */
 export const ALLOWED_PUNCTUATION = ['&', '!', '?', "'"] as const;
+
+/**
+ * Accented letters (like É, Ñ, Ü, Ç, Ö) are allowed and print in capitals.
+ * Each one counts as one character. This means a letter A to Z with accent
+ * marks on it; other letters (like Ø, ß or letters from other alphabets) are
+ * still not allowed.
+ */
+export const ACCENTED_LETTERS_ALLOWED = true;
 
 /** Said in plain words wherever we explain the rules. */
 export const ALLOWED_DESCRIPTION =
-  "letters A to Z, numbers 0 to 9, spaces, & ! ? ' and the heart <3";
+  "letters A to Z (accented letters like É and Ñ too), numbers 0 to 9, spaces, & ! ? ' and the heart <3";
 
 /** Emblems for Dedication hearts. Exact text, matching the Zeffy answers. */
 export const EMBLEMS = [

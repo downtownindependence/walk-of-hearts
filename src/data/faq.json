@@ -6,11 +6,11 @@
     },
     {
       "question": "What characters can I use?",
-      "answer": "Letters A to Z, numbers 0 to 9, spaces, & ! ? ' and the heart <3. Every heart prints in capital letters. Accents and emoji (other than a heart) can't be printed."
+      "answer": "Letters A to Z, accented letters like É and Ñ, numbers 0 to 9, spaces, & ! ? ' and the heart <3. Every heart prints in capital letters. A heart emoji turns into <3; other emoji can't be printed."
     },
     {
       "question": "What's the difference between Classic and Dedication hearts?",
-      "answer": "A Dedication heart adds an emblem next to your message: a paw print for a pet, rings for love, or a dove in memory. A Classic heart is just your message."
+      "answer": "A Dedication heart adds an emblem at the bottom of your heart: a paw print for a pet, rings for love, or a dove in memory. A Classic heart is just your message."
     },
     {
       "question": "What does double-sided mean?",
@@ -30,7 +30,7 @@
     },
     {
       "question": "When will the hearts be up?",
-      "answer": "Coming soon."
+      "answer": "The hearts hang on downtown lampposts {display dates}."
     },
     {
       "question": "Can I get a refund?",

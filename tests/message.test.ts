@@ -52,15 +52,27 @@ describe('allowed characters', () => {
     expect(result.issues).toEqual([]);
   });
 
-  it('flags "José" because of the accented e, and suggests a plain E', () => {
+  it('keeps "José" as "JOSÉ" and counts it as 4 characters', () => {
     const result = checkLine('José', 0);
-    expect(result.issues).toEqual([
-      { type: 'not-allowed', line: 1, characters: [{ char: 'É', kind: 'accent', suggestion: 'E' }] },
-    ]);
+    expect(result.text).toBe('JOSÉ');
+    expect(result.length).toBe(4);
+    expect(result.issues).toEqual([]);
+    expect(cleanWhileTyping('José', 5)).toEqual({ text: 'JOSÉ', blocked: [], cutOff: false });
   });
 
-  it('flags an accent typed as a separate mark (e plus combining accent)', () => {
-    const result = checkLine('José', 0);
+  it('keeps an accent typed as a separate mark (e plus combining accent) as one character', () => {
+    const result = checkLine('Jose\u0301', 0);
+    expect(result.text).toBe('JOSÉ');
+    expect(result.length).toBe(4);
+    expect(result.issues).toEqual([]);
+  });
+
+  it('allows other accented letters like É, Ñ, Ü, Ç and Ö', () => {
+    expect(checkLine('éñüçö', 0)).toMatchObject({ text: 'ÉÑÜÇÖ', length: 5, issues: [] });
+  });
+
+  it('still flags letters that are not A to Z with accents, like Ø and ß', () => {
+    const result = checkLine('ØSß', 0);
     expect(result.issues[0]).toMatchObject({ type: 'not-allowed' });
   });
 
@@ -100,6 +112,30 @@ describe('auto-fixes', () => {
     expect(normalize('I ❤️ U').text).toBe('I <3 U');
     expect(normalize('\u{1F495}').text).toBe('<3');
     expect(countCharacters(normalize('I ❤️ U').text)).toBe(5);
+  });
+
+  it('turns "I ❤️ U" (a red heart plus the invisible emoji mark) into "I <3 U"', () => {
+    expect('I ❤️ U').toBe('I \u2764\uFE0F U');
+    expect(normalize('I ❤️ U').text).toBe('I <3 U');
+    expect(cleanWhileTyping('I ❤️ U', 5)).toEqual({ text: 'I <3 U', blocked: [], cutOff: false });
+  });
+
+  it('turns "I ♥️ U" into "I <3 U"', () => {
+    expect(normalize('I ♥️ U').text).toBe('I <3 U');
+    expect(cleanWhileTyping('I ♥️ U', 5).text).toBe('I <3 U');
+  });
+
+  it('turns every heart emoji into <3', () => {
+    const hearts = ['❤️', '♥️', '♥', '💕', '💖', '💗', '💓', '💞', '💘', '🧡', '💛', '💚', '💙', '💜', '🖤', '🤍', '🤎'];
+    for (const heart of hearts) {
+      expect(cleanWhileTyping(heart, 5).text, heart).toBe('<3');
+    }
+  });
+
+  it('strips a leftover emoji mark that arrives after the heart became <3', () => {
+    // Some phone keyboards send the mark as its own key press.
+    expect(cleanWhileTyping('I <3\uFE0F', 5)).toEqual({ text: 'I <3', blocked: [], cutOff: false });
+    expect(normalize('A\uFE0FB\uFE0E').text).toBe('AB');
   });
 
   it('collapses double spaces', () => {

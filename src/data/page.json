@@ -62,6 +62,11 @@
     "text": "Sign up for emails from the Independence Downtown Association: Walk of Hearts, events and everything happening downtown.",
     "thanks": "You're on the list. Thank you!"
   },
+  "notFound": {
+    "heading": "Page not found",
+    "text": "That address isn't part of the Walk of Hearts site. It may have a typo, or the page may have moved.",
+    "buttonLabel": "Back to Walk of Hearts"
+  },
   "share": {
     "title": "Walk of Hearts · Independence, Oregon",
     "description": "Put your words on a downtown lamppost all February. Order by January 8."

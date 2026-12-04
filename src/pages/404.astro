@@ -1,0 +1,92 @@
+---
+/*
+ * Shown for any address on this site that doesn't exist. Cloudflare Pages
+ * serves dist/404.html with a real "not found" status, instead of quietly
+ * showing the homepage. Marked noindex, and left out of the sitemap.
+ * The wording is in Pages CMS: "Page text" > "Page not found wording".
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import { page } from '../lib/content';
+import { IMAGES } from '../config/design';
+
+const { heading, text, buttonLabel } = page.notFound;
+---
+
+<BaseLayout
+  title={`${heading} | Walk of Hearts 2027`}
+  description="This page isn't part of the Walk of Hearts site."
+  noindex
+>
+  <main id="main" class="not-found">
+    <div class="wrap not-found__inner">
+      <div class="not-found__heart" aria-hidden="true">
+        <picture>
+          <source srcset={`${IMAGES.heartBlank}.webp`} type="image/webp" />
+          <img src={`${IMAGES.heartBlank}.png`} alt="" width="1200" height="1200" />
+        </picture>
+        <span class="not-found__oops">Oops!</span>
+      </div>
+      <div>
+        <p class="not-found__title">Walk of Hearts</p>
+        <h1>{heading}</h1>
+        <p>{text}</p>
+        <a class="button" href="/">{buttonLabel}</a>
+      </div>
+    </div>
+  </main>
+  <SiteFooter />
+</BaseLayout>
+
+<style>
+  .not-found {
+    padding-block: var(--section-gap);
+  }
+
+  .not-found__inner {
+    display: grid;
+    gap: var(--space-6);
+    align-items: center;
+  }
+
+  .not-found__heart {
+    position: relative;
+    width: min(70%, 18rem);
+    margin-inline: auto;
+  }
+
+  .not-found__heart img {
+    width: 100%;
+    height: auto;
+  }
+
+  /* White script on the blank heart, tilted like the real hearts. */
+  .not-found__oops {
+    position: absolute;
+    left: 49%;
+    top: 44%;
+    transform: translate(-50%, -50%) rotate(-9deg);
+    color: var(--color-heart-text);
+    font-family: var(--font-script);
+    font-size: clamp(2.25rem, 9vw, 3.5rem);
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .not-found__title {
+    margin: 0;
+    font-family: var(--font-script);
+    font-size: 2rem;
+    color: var(--color-accent);
+  }
+
+  .not-found h1 {
+    margin-top: var(--space-2);
+  }
+
+  @media (min-width: 48rem) {
+    .not-found__inner {
+      grid-template-columns: 1fr 1.4fr;
+    }
+  }
+</style>

@@ -1,10 +1,11 @@
 ---
 import Section from './Section.astro';
-import { faq } from '../lib/content';
+import { faq, faqAnswer, keepTogether } from '../lib/content';
 
-// A blank line in an answer starts a new paragraph.
+// A blank line in an answer starts a new paragraph. "{display dates}" is
+// filled in from "Sale, dates and prices".
 const paragraphs = (answer: string) =>
-  answer
+  keepTogether(faqAnswer(answer))
     .split(/\n\s*\n/)
     .map((part) => part.trim())
     .filter(Boolean);

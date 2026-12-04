@@ -265,6 +265,15 @@ content:
             required: true
             description: Shown after someone signs up.
 
+      - name: notFound
+        label: Page not found wording
+        type: object
+        description: Shown when someone types an address on this site that doesn't exist.
+        fields:
+          - { name: heading, label: Heading, type: string, required: true }
+          - { name: text, label: Text, type: text, required: true }
+          - { name: buttonLabel, label: Button, type: string, required: true, description: The button goes back to the main Walk of Hearts page. }
+
       - name: share
         label: Link preview wording
         type: object
@@ -322,6 +331,7 @@ content:
             label: Answer
             type: text
             required: true
+            description: 'Type {display dates} to show the display dates from "Sale, dates and prices", for example "February 1 to February 28". If those dates are blank, the whole answer shows "Coming soon".'
 
   - name: photos
     label: Photos

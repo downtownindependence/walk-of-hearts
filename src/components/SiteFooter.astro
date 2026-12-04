@@ -1,6 +1,6 @@
 ---
 import EmailSignup from './EmailSignup.astro';
-import { page } from '../lib/content';
+import { keepTogether, page } from '../lib/content';
 
 const year = new Date().getFullYear();
 ---
@@ -11,7 +11,7 @@ const year = new Date().getFullYear();
 
     <div class="footer__about">
       <p class="footer__org display">Independence Downtown Association</p>
-      <p>An all-volunteer 501(c)(3) nonprofit in Independence, Oregon.</p>
+      <p>{keepTogether('An all-volunteer 501(c)(3) nonprofit in Independence, Oregon.')}</p>
       <p>Questions? <a href={`mailto:${page.contactEmail}`}>{page.contactEmail}</a></p>
       <ul class="footer__links">
         <li><a href={page.links.mainSite}>Downtown Independence</a></li>

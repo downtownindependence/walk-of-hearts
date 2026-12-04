@@ -7,6 +7,7 @@
  * All limits and allowed characters come from src/config/hearts.ts.
  */
 import {
+  ACCENTED_LETTERS_ALLOWED,
   ALLOWED_DESCRIPTION,
   EMBLEMS,
   HEART_TOKEN,
@@ -19,9 +20,22 @@ import {
  * Auto-fixes
  * ------------------------------------------------------------------------- */
 
-/** Emoji and symbol hearts that become <3. An optional "show as emoji" mark may follow. */
+/**
+ * Emoji and symbol hearts that become <3: ❤ ♥ ♡ ❣ and every colored or
+ * decorated heart emoji (💓 💔 💕 💖 💗 💘 💙 💚 💛 💜 💝 💞 💟 🖤 🤍 🤎 🧡
+ * 🩵 🩶 🩷). Phone keyboards often add an invisible "show as emoji" mark
+ * after a heart (❤️ is ❤ plus that mark), so it is taken along. So are the
+ * fire and bandage hearts, which are a heart joined to a second emoji.
+ */
 const HEART_SYMBOLS =
-  /(?:[❤♥♡❣]|\u{1F493}|\u{1F495}|\u{1F496}|\u{1F497}|\u{1F498}|\u{1F499}|\u{1F49A}|\u{1F49B}|\u{1F49C}|\u{1F49D}|\u{1F49E}|\u{1F5A4}|\u{1F90D}|\u{1F90E}|\u{1F9E1}|\u{1FA75}|\u{1FA76}|\u{1FA77})️?/gu;
+  /(?:[❤♥♡❣]|[\u{1F493}-\u{1F49F}]|\u{1F5A4}|\u{1F90D}|\u{1F90E}|\u{1F9E1}|[\u{1FA75}-\u{1FA77}])[\uFE0E\uFE0F]?(?:\u200D(?:\u{1F525}|\u{1FA79}))?/gu;
+
+/**
+ * Invisible "show as emoji" or "show as text" marks left over on their own.
+ * Some phone keyboards send the mark as a separate key press after the
+ * heart has already turned into <3, and it would otherwise stick to the 3.
+ */
+const VARIATION_MARKS = /[\uFE00-\uFE0F]/g;
 
 /** Curly and look-alike apostrophes that become a straight one. */
 const APOSTROPHES = /[‘’‚‛′ʼ`´＇]/g;
@@ -53,6 +67,7 @@ export function normalize(raw: string, options: { trim?: boolean } = {}): Normal
   };
 
   step(HEART_SYMBOLS, HEART_TOKEN, 'heart');
+  text = text.replace(VARIATION_MARKS, '');
   step(APOSTROPHES, "'", 'apostrophe');
   text = text.replace(ODD_SPACES, ' ');
 
@@ -108,27 +123,26 @@ export function countCharacters(text: string): number {
  * ------------------------------------------------------------------------- */
 
 /** Why a character can't be printed. */
-export type BlockedKind = 'accent' | 'letter' | 'emoji' | 'other';
+export type BlockedKind = 'letter' | 'emoji' | 'other';
 
 export interface BlockedCharacter {
   char: string;
   kind: BlockedKind;
-  /** For accented letters, the plain letter to type instead. */
-  suggestion?: string;
+}
+
+/** A capital A to Z with one or more accent marks, like É or Ñ. */
+function isAccentedCapital(char: string): boolean {
+  return /^[A-Z]\p{M}+$/u.test(char.normalize('NFD'));
 }
 
 export function isAllowed(char: string): boolean {
-  return char === HEART_TOKEN || /^[A-Z0-9 &!?']$/.test(char);
+  if (char === HEART_TOKEN || /^[A-Z0-9 &!?']$/.test(char)) return true;
+  return ACCENTED_LETTERS_ALLOWED && isAccentedCapital(char);
 }
 
 /** Explain why a character isn't allowed, or return undefined if it is. */
 export function classifyCharacter(char: string): BlockedCharacter | undefined {
   if (isAllowed(char)) return undefined;
-
-  const plain = char.normalize('NFD').replace(/\p{M}+/gu, '');
-  if (plain !== char && /^[A-Za-z]$/.test(plain)) {
-    return { char, kind: 'accent', suggestion: plain.toUpperCase() };
-  }
   if (/\p{L}/u.test(char)) return { char, kind: 'letter' };
   if (/\p{Extended_Pictographic}|\p{Regional_Indicator}/u.test(char)) {
     return { char, kind: 'emoji' };
@@ -139,10 +153,8 @@ export function classifyCharacter(char: string): BlockedCharacter | undefined {
 /** A plain-language sentence explaining why a character was blocked. */
 export function explainBlocked(blocked: BlockedCharacter): string {
   switch (blocked.kind) {
-    case 'accent':
-      return `Hearts can't print accents. Type "${blocked.suggestion}" instead of "${blocked.char}".`;
     case 'letter':
-      return `Hearts can only print the letters A to Z, so "${blocked.char}" can't be used.`;
+      return `Hearts can only print the letters A to Z (accented letters like É are fine), so "${blocked.char}" can't be used.`;
     case 'emoji':
       return 'Hearts can\'t print emoji. A heart emoji is fine: it turns into <3.';
     default:

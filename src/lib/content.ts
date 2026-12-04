@@ -99,6 +99,7 @@ const pageSchema = z.object({
     text: requiredText,
     thanks: requiredText,
   }),
+  notFound: z.object({ heading: requiredText, text: requiredText, buttonLabel: requiredText }),
   share: z.object({ title: requiredText, description: requiredText }),
   contactEmail: z.string().trim().email(),
   links: z.object({
@@ -195,6 +196,26 @@ export function displayDates(): string | undefined {
 }
 
 export const COMING_SOON = 'Coming soon';
+
+/**
+ * An FAQ answer with "{display dates}" filled in from the display dates in
+ * "Sale, dates and prices" (the same dates the pickup section shows). If
+ * those dates are blank, the whole answer is "Coming soon".
+ */
+export function faqAnswer(answer: string): string {
+  const token = /\{\s*display dates\s*\}/gi;
+  if (!token.test(answer)) return answer;
+  const dates = displayDates();
+  return dates ? answer.replace(token, dates) : `${COMING_SOON}.`;
+}
+
+/**
+ * Keeps "501(c)(3)" on one line by putting invisible word joiners between
+ * its parts, so a narrow screen never splits it after "(c)".
+ */
+export function keepTogether(text: string): string {
+  return text.replace(/501\s*\(c\)\s*\(3\)/gi, '501\u2060(c)\u2060(3)');
+}
 
 /* ---------------------------------------------------------------------------
  * Photos

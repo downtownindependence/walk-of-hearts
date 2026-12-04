@@ -148,6 +148,9 @@ const previewEmblems = Object.fromEntries(EMBLEMS.map((emblem) => [emblem, emble
     </form>
 
     <div class="planner__result">
+      <!-- On phones this part moves above the message boxes and stays
+           pinned at the top while someone types (see the styles below). -->
+      <div class="planner__preview">
       <h3>Preview</h3>
 
       <div class="side-toggle" role="group" aria-label="Which side to preview" data-side-toggle hidden>
@@ -177,7 +180,9 @@ const previewEmblems = Object.fromEntries(EMBLEMS.map((emblem) => [emblem, emble
           </figure>
         ))
       }
+      </div>
 
+      <div class="planner__summary">
       <p class="note screenshot-note">
         <strong>Screenshot your heart before you order.</strong> Zeffy's receipt won't show your
         message.
@@ -193,6 +198,7 @@ const previewEmblems = Object.fromEntries(EMBLEMS.map((emblem) => [emblem, emble
       <ul class="todo" data-todo aria-live="polite"></ul>
 
       <a class="button order-button" href={sale.zeffyUrl}>Order this heart</a>
+      </div>
     </div>
   </div>
 </Section>
@@ -232,20 +238,24 @@ const previewEmblems = Object.fromEntries(EMBLEMS.map((emblem) => [emblem, emble
 
     /* ----- Cleaning each line as people type ----- */
 
-    const shownAt = new WeakMap<HTMLInputElement, number>();
+    /** Notes on each line, with when each was last shown. */
+    const notesFor = new WeakMap<HTMLInputElement, Map<string, number>>();
 
     /**
-     * Show why something was left out. A message stays up for at least a few
-     * seconds, so it doesn't vanish on the very next key press.
+     * Show every note about a line, for example an emoji and a line that was
+     * too long. A note stays up for at least a few seconds, so it doesn't
+     * vanish on the very next key press.
      */
-    function showMessage(input: HTMLInputElement, text: string) {
+    function showMessages(input: HTMLInputElement, newNotes: string[]) {
       const message = lineBox(input).querySelector<HTMLElement>('[data-message]')!;
-      if (text) {
-        message.textContent = text;
-        shownAt.set(input, Date.now());
-      } else if (input.value === '' || Date.now() - (shownAt.get(input) ?? 0) > 5000) {
-        message.textContent = '';
+      const now = Date.now();
+      const notes = notesFor.get(input) ?? new Map<string, number>();
+      for (const [note, shown] of notes) {
+        if (input.value === '' || now - shown > 5000) notes.delete(note);
       }
+      newNotes.forEach((note) => notes.set(note, now));
+      notesFor.set(input, notes);
+      message.textContent = [...notes.keys()].join(' ');
     }
 
     function updateCounter(input: HTMLInputElement) {
@@ -288,35 +298,33 @@ const previewEmblems = Object.fromEntries(EMBLEMS.map((emblem) => [emblem, emble
       }
 
       const line = Number(input.dataset.index) + 1;
-      if (result.blocked.length > 0) {
-        // One sentence per kind of problem, for example an accent and an emoji.
-        const sentences = [...new Set(result.blocked.map(explainBlocked))];
-        showMessage(input, sentences.slice(0, 2).join(' '));
-      } else if (result.cutOff) {
-        showMessage(input, `Line ${line} fits ${limit} characters, so the extra was left off.`);
-      } else {
-        showMessage(input, '');
-      }
+      // One sentence per kind of problem, and every kind is shown.
+      const notes = [...new Set(result.blocked.map(explainBlocked))];
+      if (result.cutOff) notes.push(`Line ${line} fits ${limit} characters, so the extra was left off.`);
+      showMessages(input, notes);
       updateCounter(input);
     }
 
     lineInputs.forEach((input) => {
+      // Editing a line shows that side in the preview.
+      const side = Number(input.dataset.side);
       input.addEventListener('input', (event) => {
         // Wait while a phone keyboard is still putting a word together.
         if ((event as InputEvent).isComposing) return;
         clean(input, false);
+        previewSide = side;
         update();
       });
       input.addEventListener('compositionend', () => {
         clean(input, false);
+        previewSide = side;
         update();
       });
       input.addEventListener('blur', () => {
         clean(input, true);
         update();
       });
-      // Typing on a side shows that side in the preview.
-      input.addEventListener('focus', () => showSide(Number(input.dataset.side)));
+      input.addEventListener('focus', () => showSide(side));
     });
 
     /* ----- Copy buttons ----- */
@@ -722,6 +730,67 @@ const previewEmblems = Object.fromEntries(EMBLEMS.map((emblem) => [emblem, emble
 
   .order-button {
     width: 100%;
+  }
+
+  /*
+   * Phones and tablets: a smaller preview sits above the message boxes, and
+   * stays pinned to the top of the screen while someone types, so they can
+   * watch their heart change. Price and the order button stay below.
+   */
+  @media (max-width: 59.99rem) {
+    .planner__result {
+      display: contents;
+    }
+
+    .planner__preview {
+      order: -1;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-areas:
+        'title heart'
+        'toggle heart';
+      align-items: center;
+      column-gap: var(--space-4);
+      padding-block: var(--space-3);
+      background: var(--color-bg);
+    }
+
+    .planner:has(.planner__form :focus) .planner__preview {
+      position: sticky;
+      top: 0;
+      z-index: 3;
+      border-bottom: var(--rule);
+    }
+
+    .planner__preview h3 {
+      grid-area: title;
+      align-self: end;
+      margin: 0 0 var(--space-2);
+    }
+
+    .planner__preview .side-toggle {
+      grid-area: toggle;
+      align-self: start;
+      justify-self: start;
+      margin: 0;
+    }
+
+    .planner__preview .side-toggle__button {
+      padding: 0 var(--space-3);
+      white-space: nowrap;
+    }
+
+    .planner__preview .preview {
+      grid-area: heart;
+    }
+
+    .planner__preview .heart {
+      width: 11rem;
+    }
+
+    .planner__summary {
+      order: 1;
+    }
   }
 
   @media (min-width: 60rem) {
