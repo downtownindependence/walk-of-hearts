@@ -43,7 +43,7 @@ const APOSTROPHES = /[‘’‚‛′ʼ`´＇]/g;
 /** Tabs, non-breaking spaces and other odd spaces that become a plain space. */
 const ODD_SPACES = /[\t  -   　]/g;
 
-export type AutoFix = 'capitals' | 'apostrophe' | 'heart' | 'spaces';
+export type AutoFix = 'apostrophe' | 'heart' | 'spaces';
 
 export interface Normalized {
   text: string;
@@ -51,8 +51,9 @@ export interface Normalized {
 }
 
 /**
- * Apply the automatic fixes: capitals, straight apostrophes, emoji hearts to
- * <3, and single spaces. Never removes a character people meant to type.
+ * Apply the automatic fixes: straight apostrophes, emoji hearts to <3, and
+ * single spaces. Capital and small letters are kept exactly as typed. Never
+ * removes a character people meant to type.
  * With trim, also removes spaces at the start and end.
  */
 export function normalize(raw: string, options: { trim?: boolean } = {}): Normalized {
@@ -70,10 +71,6 @@ export function normalize(raw: string, options: { trim?: boolean } = {}): Normal
   text = text.replace(VARIATION_MARKS, '');
   step(APOSTROPHES, "'", 'apostrophe');
   text = text.replace(ODD_SPACES, ' ');
-
-  const upper = text.toUpperCase();
-  if (upper !== text) fixes.add('capitals');
-  text = upper;
 
   step(/ {2,}/g, ' ', 'spaces');
   if (options.trim) {
@@ -130,14 +127,14 @@ export interface BlockedCharacter {
   kind: BlockedKind;
 }
 
-/** A capital A to Z with one or more accent marks, like É or Ñ. */
-function isAccentedCapital(char: string): boolean {
-  return /^[A-Z]\p{M}+$/u.test(char.normalize('NFD'));
+/** A letter A to Z, capital or small, with one or more accent marks, like é or Ñ. */
+function isAccentedLetter(char: string): boolean {
+  return /^[A-Za-z]\p{M}+$/u.test(char.normalize('NFD'));
 }
 
 export function isAllowed(char: string): boolean {
-  if (char === HEART_TOKEN || /^[A-Z0-9 &!?']$/.test(char)) return true;
-  return ACCENTED_LETTERS_ALLOWED && isAccentedCapital(char);
+  if (char === HEART_TOKEN || /^[A-Za-z0-9 &!?']$/.test(char)) return true;
+  return ACCENTED_LETTERS_ALLOWED && isAccentedLetter(char);
 }
 
 /** Explain why a character isn't allowed, or return undefined if it is. */
@@ -154,7 +151,7 @@ export function classifyCharacter(char: string): BlockedCharacter | undefined {
 export function explainBlocked(blocked: BlockedCharacter): string {
   switch (blocked.kind) {
     case 'letter':
-      return `Hearts can only print the letters A to Z (accented letters like É are fine), so "${blocked.char}" can't be used.`;
+      return `Hearts can only print the letters A to Z (accented letters like é are fine), so "${blocked.char}" can't be used.`;
     case 'emoji':
       return 'Hearts can\'t print emoji. A heart emoji is fine: it turns into <3.';
     default:

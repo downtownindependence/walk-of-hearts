@@ -10,7 +10,7 @@
  */
 import Section from './Section.astro';
 import DeadlineBar from './DeadlineBar.astro';
-import { sale } from '../lib/content';
+import { page, sale } from '../lib/content';
 import {
   EMBLEMS,
   EMBLEM_PRICE,
@@ -81,7 +81,7 @@ const previewEmblems = Object.fromEntries(EMBLEMS.map((emblem) => [emblem, emble
                           data-index={index}
                           data-limit={limit}
                           autocomplete="off"
-                          autocapitalize="characters"
+                          autocapitalize="sentences"
                           autocorrect="off"
                           spellcheck="false"
                           aria-describedby={`${id}-count ${id}-message`}
@@ -198,6 +198,7 @@ const previewEmblems = Object.fromEntries(EMBLEMS.map((emblem) => [emblem, emble
       <ul class="todo" data-todo aria-live="polite"></ul>
 
       <a class="button order-button" href={sale.zeffyUrl}>Order this heart</a>
+      {page.orderSection.declineNote && <p class="decline-note">{page.orderSection.declineNote}</p>}
       </div>
     </div>
   </div>
@@ -561,7 +562,6 @@ const previewEmblems = Object.fromEntries(EMBLEMS.map((emblem) => [emblem, emble
     flex: 1;
     min-width: 0;
     letter-spacing: 0.08em;
-    text-transform: uppercase;
   }
 
   .line__meta {
@@ -657,7 +657,7 @@ const previewEmblems = Object.fromEntries(EMBLEMS.map((emblem) => [emblem, emble
     height: auto;
   }
 
-  /* The message: white script, all caps, centered, tilted like the real hearts. */
+  /* The message: white script, exactly as typed, centered, tilted like the real hearts. */
   .heart__message {
     position: absolute;
     left: 49%;
@@ -669,7 +669,6 @@ const previewEmblems = Object.fromEntries(EMBLEMS.map((emblem) => [emblem, emble
     color: var(--color-heart-text);
     font-family: var(--font-script);
     line-height: 1.05;
-    text-transform: uppercase;
     text-align: center;
     white-space: pre;
     pointer-events: none;
@@ -730,6 +729,12 @@ const previewEmblems = Object.fromEntries(EMBLEMS.map((emblem) => [emblem, emble
 
   .order-button {
     width: 100%;
+  }
+
+  .decline-note {
+    margin: var(--space-3) 0 0;
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
   }
 
   /*

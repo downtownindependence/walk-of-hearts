@@ -24,12 +24,16 @@ Read this file first in every session. See README.md for where things live.
 - Blank CMS fields (display dates, pickup, refund) show "Coming soon".
 
 ## Changes after the live-site review (Dec 4, 2026)
-- Accented letters (É, Ñ, Ü, Ç, Ö and any A to Z with accent marks) are ALLOWED, kept, and shown in capitals. Each counts as one character. This replaces the original brief's "José is flagged". Set by ACCENTED_LETTERS_ALLOWED in src/config/hearts.ts. Letters like Ø, ß or other alphabets are still blocked.
+- Accented letters (É, Ñ, Ü, Ç, Ö and any A to Z with accent marks) are ALLOWED and kept as typed. Each counts as one character. This replaces the original brief's "José is flagged". Set by ACCENTED_LETTERS_ALLOWED in src/config/hearts.ts. Letters like Ø, ß or other alphabets are still blocked.
 - Every heart emoji becomes <3, including ❤️ (heart plus an invisible variation mark) and fire/bandage hearts. Leftover variation marks are stripped, because some phone keyboards send them as a separate key press.
 - The planner shows every note on a line at once.
 - Phones: the preview sits above the message boxes and stays pinned while typing; editing a side 2 box switches the preview to side 2.
 - FAQ answers can use {display dates}, filled from the display dates in "Sale, dates and prices" ("Coming soon." if blank).
 - 404 page at src/pages/404.astro, wording in Pages CMS ("Page not found wording"). Pages with noindex get no canonical link.
+- Hearts print EXACTLY AS TYPED (Dec 4, 2026): no forced capitals anywhere (rules, planner boxes, preview, copy buttons, checker). This replaces the original brief's "printed ALL CAPS".
+- Display wording is "Beginning of February" (sale.json displayWording, shown wherever display dates appear). displayStart 2027-02-01 stays for Google; displayEnd is blank. No "all February" or "February 1 to 28" anywhere in code or CMS copy. The designer's share image still has "all February" drawn in; it needs a new export from the designer.
+- Zeffy Keep items are "Double-sided Classic Heart - KEEP YOUR HEART" ($90) and "Double-sided Dedication Heart - KEEP YOUR HEART" ($105).
+- Decline line under both order buttons, CMS field orderSection.declineNote.
 - Event JSON-LD includes the share image. "501(c)(3)" is kept on one line with word joiners (keepTogether in src/lib/content.ts).
 
 ## Visual design (Dec 3, 2026)
@@ -43,16 +47,18 @@ Read this file first in every session. See README.md for where things live.
   - Google title and description stay as in her brief (fixed in src/pages/index.astro). Facebook/text previews use the designer's wording (CMS "Link preview wording") and woh-share-image.png.
   - Email signup is based on Hop & Heritage's function (functions/api/subscribe.js), but it's ONE general signup with no choices: everyone gets all IDA emails. Tag "Walk of Hearts" only, Connection "Community Member" when empty, EventOnly never touched (Sydney, Dec 3, 2026: Walk of Hearts buyers are locals, unlike the festival crowd). The EmailOctopus list also has older tags "Walk of Hearts (All Time)", "Walk of Hearts 2026" and "Walk of Hearts 2027"; Sydney chose plain "Walk of Hearts". The holiday site never had EmailOctopus code.
 - Preview: blank heart image, Kaushan white caps rotated -9deg, all lines shrink together, emblem at 78% down / 17% wide, Side 1 / Side 2 switch.
-- Display dates set to Feb 1 to 28, 2027 (style guide: hearts hang all February).
+- Display wording "Beginning of February" (Sydney, Dec 4, 2026; replaces "all February").
 
 ## Waiting on Sydney
 - EmailOctopus: put EMAILOCTOPUS_API_KEY and EMAILOCTOPUS_LIST_ID in the walk-of-hearts Cloudflare Pages project's variables (same values as Hop & Heritage; Cloudflare doesn't share them between projects). Sydney does this herself; never handle the key. Then test one real signup.
 - Confirm contact email (info@downtownindependence.com for now) and footer links.
 - Pickup details, refund policy, hearts left.
 - Optional real photo for "Why it matters".
+- Family emblem replaces Pet: waiting on the pick between the designer's two finalists (house-A or pine-D, graphics/family-finalists). Then swap the emblem name in hearts.ts AND Zeffy, the emblem SVGs, the example heart, the pet caption, the hero lamppost and share image (both show a paw heart).
+- Share image needs a new export without "all February".
 
 ## Phase 2: order checker at /checker (before Jan 4, 2027)
-Not linked, noindex, blocked in robots.txt (already), no analytics, all in the browser. Needs a sample Zeffy CSV export from Sydney first. See the original brief in this session's history for the full list of checks and the three CSV downloads, with one change: accented letters are allowed and must NOT be flagged (Dec 4, 2026). The checker uses checkLine and checkHeart from src/lib/message.ts, which already allow them.
+Not linked, noindex, blocked in robots.txt (already), no analytics, all in the browser. Needs a sample Zeffy CSV export from Sydney first. See the original brief in this session's history for the full list of checks and the three CSV downloads, with changes: accented letters are allowed and must NOT be flagged, capitals are kept exactly as typed (never forced), and a short list of words gets flagged for a volunteer to review (Dec 4, 2026; list still to come from Sydney). The checker uses checkLine and checkHeart from src/lib/message.ts, which already allow them.
 
 ## Development
 Start the dev server in the background: `astro dev --background`. Manage it with `astro dev stop`, `astro dev status`, `astro dev logs`.

@@ -24,20 +24,25 @@ export const LINE_REQUIRED = [true, false, false] as const;
 /** The heart symbol. Typed as < and 3, it prints as one character. */
 export const HEART_TOKEN = '<3';
 
+/**
+ * Hearts print exactly as typed: capital and small letters are both kept,
+ * so "Mom" prints as "Mom" and "MOM" as "MOM". Nothing is forced into capitals.
+ */
+
 /** Punctuation the printer can do, besides letters, 0 to 9, space and <3. */
 export const ALLOWED_PUNCTUATION = ['&', '!', '?', "'"] as const;
 
 /**
- * Accented letters (like É, Ñ, Ü, Ç, Ö) are allowed and print in capitals.
- * Each one counts as one character. This means a letter A to Z with accent
- * marks on it; other letters (like Ø, ß or letters from other alphabets) are
+ * Accented letters (like é, Ñ, ü, Ç, ö) are allowed, capital or small,
+ * and print as typed. Each one counts as one character. This means a letter
+ * A to Z with accent marks on it; other letters (like Ø, ß or letters from other alphabets) are
  * still not allowed.
  */
 export const ACCENTED_LETTERS_ALLOWED = true;
 
 /** Said in plain words wherever we explain the rules. */
 export const ALLOWED_DESCRIPTION =
-  "letters A to Z (accented letters like É and Ñ too), numbers 0 to 9, spaces, & ! ? ' and the heart <3";
+  "letters A to Z, capital or small (accented letters like é and Ñ too), numbers 0 to 9, spaces, & ! ? ' and the heart <3";
 
 /** Emblems for Dedication hearts. Exact text, matching the Zeffy answers. */
 export const EMBLEMS = [
@@ -69,8 +74,8 @@ export const ZEFFY_ITEMS: readonly ZeffyItem[] = [
   { name: 'Single-sided Dedication Heart', price: 55, sides: 1, emblem: true, keep: false },
   { name: 'Double-sided Classic Heart', price: 75, sides: 2, emblem: false, keep: false },
   { name: 'Double-sided Dedication Heart', price: 90, sides: 2, emblem: true, keep: false },
-  { name: 'Double-sided Classic Heart, Keep It', price: 90, sides: 2, emblem: false, keep: true },
-  { name: 'Double-sided Dedication Heart, Keep It', price: 105, sides: 2, emblem: true, keep: true },
+  { name: 'Double-sided Classic Heart - KEEP YOUR HEART', price: 90, sides: 2, emblem: false, keep: true },
+  { name: 'Double-sided Dedication Heart - KEEP YOUR HEART', price: 105, sides: 2, emblem: true, keep: true },
 ];
 
 /** Exact question labels in the 2027 Zeffy form. */
@@ -110,7 +115,7 @@ export function findZeffyItem(options: {
   emblem: boolean;
   keep: boolean;
 }): ZeffyItem {
-  // Keep It only exists for double-sided hearts.
+  // Keep Your Heart only exists for double-sided hearts.
   const keep = options.sides === 2 && options.keep;
   const item = ZEFFY_ITEMS.find(
     (candidate) =>

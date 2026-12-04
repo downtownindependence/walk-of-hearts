@@ -43,13 +43,19 @@ content:
           format: 'yyyy-MM-dd'
         description: The last day to order. Shown as "Orders close Friday, January 8". Change Sale status to Closed yourself after this date.
 
+      - name: displayWording
+        label: When hearts are on display (wording)
+        type: string
+        required: false
+        description: 'Shown on the page wherever the display dates appear, for example "Beginning of February". Leave blank to show the dates below instead.'
+
       - name: displayStart
         label: Hearts go up
         type: date
         required: false
         options:
           format: 'yyyy-MM-dd'
-        description: First day of the display. Leave blank to show "Coming soon".
+        description: First day of the display. Google uses this date. The page shows the wording above instead, if there is any. If both are blank, the page shows "Coming soon".
 
       - name: displayEnd
         label: Hearts come down
@@ -57,7 +63,7 @@ content:
         required: false
         options:
           format: 'yyyy-MM-dd'
-        description: Last day of the display. Leave blank to show "Coming soon".
+        description: Optional. Last day of the display, if you know it.
 
       - name: pickupDays
         label: Pickup days and times
@@ -157,7 +163,7 @@ content:
             label: When hearts hang
             type: string
             required: false
-            description: Shown after the order deadline, for example "Hearts hang all February". Leave blank to hide it.
+            description: Shown after the order deadline, for example "Hearts go up at the beginning of February". Leave blank to hide it.
 
       - name: howItWorks
         label: How it works steps
@@ -222,6 +228,11 @@ content:
             type: string
             list: true
             description: One short line each. Drag to reorder.
+          - name: declineNote
+            label: Line under the order buttons
+            type: text
+            required: false
+            description: Shown under both order buttons (in the planner and in this section). Leave blank to hide it.
 
       - name: whyItMatters
         label: Why it matters
@@ -331,7 +342,7 @@ content:
             label: Answer
             type: text
             required: true
-            description: 'Type {display dates} to show the display dates from "Sale, dates and prices", for example "February 1 to February 28". If those dates are blank, the whole answer shows "Coming soon".'
+            description: 'Type {display dates} to show when the hearts are on display, from "Sale, dates and prices", for example "Beginning of February". If that is blank, the whole answer shows "Coming soon".'
 
   - name: photos
     label: Photos

@@ -46,29 +46,30 @@ describe('allowed characters', () => {
     expect(checkLine('JOSE', 0).issues).toEqual([]);
   });
 
-  it('passes "Jose" after turning it into capitals', () => {
+  it('keeps "Jose" exactly as typed, with no forced capitals', () => {
     const result = checkLine('Jose', 0);
-    expect(result.text).toBe('JOSE');
+    expect(result.text).toBe('Jose');
     expect(result.issues).toEqual([]);
   });
 
-  it('keeps "José" as "JOSÉ" and counts it as 4 characters', () => {
+  it('keeps "José" as "José" and counts it as 4 characters', () => {
     const result = checkLine('José', 0);
-    expect(result.text).toBe('JOSÉ');
+    expect(result.text).toBe('José');
     expect(result.length).toBe(4);
     expect(result.issues).toEqual([]);
-    expect(cleanWhileTyping('José', 5)).toEqual({ text: 'JOSÉ', blocked: [], cutOff: false });
+    expect(cleanWhileTyping('José', 5)).toEqual({ text: 'José', blocked: [], cutOff: false });
   });
 
   it('keeps an accent typed as a separate mark (e plus combining accent) as one character', () => {
     const result = checkLine('Jose\u0301', 0);
-    expect(result.text).toBe('JOSÉ');
+    expect(result.text).toBe('José');
     expect(result.length).toBe(4);
     expect(result.issues).toEqual([]);
   });
 
-  it('allows other accented letters like É, Ñ, Ü, Ç and Ö', () => {
-    expect(checkLine('éñüçö', 0)).toMatchObject({ text: 'ÉÑÜÇÖ', length: 5, issues: [] });
+  it('allows other accented letters like É, Ñ, Ü, Ç and Ö, capital or small', () => {
+    expect(checkLine('éñüçö', 0)).toMatchObject({ text: 'éñüçö', length: 5, issues: [] });
+    expect(checkLine('ÉÑÜÇÖ', 0)).toMatchObject({ text: 'ÉÑÜÇÖ', length: 5, issues: [] });
   });
 
   it('still flags letters that are not A to Z with accents, like Ø and ß', () => {
@@ -142,8 +143,11 @@ describe('auto-fixes', () => {
     expect(normalize('A   B').text).toBe('A B');
   });
 
-  it('converts to capitals', () => {
-    expect(normalize('love you').text).toBe('LOVE YOU');
+  it('keeps capital and small letters exactly as typed', () => {
+    expect(normalize('love you').text).toBe('love you');
+    expect(normalize('Love You MOM').text).toBe('Love You MOM');
+    expect(normalize('love you').fixes).toEqual([]);
+    expect(cleanWhileTyping('Mom <3', 9).text).toBe('Mom <3');
   });
 });
 
@@ -156,7 +160,7 @@ describe('cleaning while typing (the planner)', () => {
 
   it('takes out characters that are not allowed and says which', () => {
     const result = cleanWhileTyping('hi@', 5);
-    expect(result.text).toBe('HI');
+    expect(result.text).toBe('hi');
     expect(result.blocked).toEqual([{ char: '@', kind: 'other' }]);
   });
 
@@ -221,6 +225,17 @@ describe('Zeffy items', () => {
       price: 90,
     });
     expect(findZeffyItem({ sides: 2, emblem: true, keep: true }).price).toBe(105);
+  });
+
+  it('uses the exact Zeffy names for the two Keep Your Heart items', () => {
+    expect(findZeffyItem({ sides: 2, emblem: false, keep: true })).toMatchObject({
+      name: 'Double-sided Classic Heart - KEEP YOUR HEART',
+      price: 90,
+    });
+    expect(findZeffyItem({ sides: 2, emblem: true, keep: true })).toMatchObject({
+      name: 'Double-sided Dedication Heart - KEEP YOUR HEART',
+      price: 105,
+    });
   });
 
   it('ignores Keep for single-sided hearts (Keep is double-sided only)', () => {

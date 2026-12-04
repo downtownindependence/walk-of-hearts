@@ -50,6 +50,7 @@ const saleSchema = z.object({
   saleStatus: z.enum(SALE_STATUSES),
   heartsLeft: optionalNumber,
   orderCloseDate: optionalDate,
+  displayWording: optionalText,
   displayStart: optionalDate,
   displayEnd: optionalDate,
   pickupDays: optionalText,
@@ -86,6 +87,7 @@ const pageSchema = z.object({
   orderSection: z.object({
     intro: requiredText,
     steps: z.array(requiredText),
+    declineNote: optionalText,
   }),
   whyItMatters: z.object({
     text: requiredText,
@@ -189,6 +191,8 @@ export function formatDate(
 
 /** The display dates as one phrase, or undefined if not set yet. */
 export function displayDates(): string | undefined {
+  // Wording like "Beginning of February" wins over the exact dates.
+  if (sale.displayWording) return sale.displayWording;
   const start = formatDate(sale.displayStart, 'short');
   const end = formatDate(sale.displayEnd, 'short');
   if (start && end) return `${start} to ${end}`;
@@ -268,7 +272,7 @@ export const sharePhoto = resolvePhoto(photos.share, 'link preview');
  * Deadline bar
  * ------------------------------------------------------------------------- */
 
-/** The green bar's text, for example "Orders close January 8 · Hearts hang all February". */
+/** The green bar's text, for example "Orders close January 8 · Hearts go up at the beginning of February". */
 export function deadlineBarText(): string {
   const closes = formatDate(sale.orderCloseDate, 'short');
   const first = {

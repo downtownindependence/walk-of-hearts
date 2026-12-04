@@ -10,6 +10,7 @@ import { page, sale } from '../lib/content';
       {page.orderSection.steps.map((step) => <li>{step}</li>)}
     </ol>
     <a class="button" href={sale.zeffyUrl}>Order a heart</a>
+    {page.orderSection.declineNote && <p class="decline-note">{page.orderSection.declineNote}</p>}
   </div>
 </Section>
 
@@ -21,5 +22,11 @@ import { page, sale } from '../lib/content';
 
   .expect li {
     margin-bottom: var(--space-2);
+  }
+
+  .decline-note {
+    margin: var(--space-3) 0 0;
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
   }
 </style>
