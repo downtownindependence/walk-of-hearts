@@ -203,7 +203,7 @@ content:
         fields:
           - { name: title, label: Title, type: string, required: true }
           - { name: text, label: Text, type: text, required: true }
-          - { name: familyCaption, label: Caption under the family (fir trees) heart, type: string, required: true }
+          - { name: familyCaption, label: Caption under the family (paper dolls) heart, type: string, required: true }
           - { name: loveCaption, label: Caption under the rings heart, type: string, required: true }
           - { name: memoryCaption, label: Caption under the dove heart, type: string, required: true }
 

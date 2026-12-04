@@ -13,9 +13,9 @@ Files:
 - `woh-lamppost` : hero illustration (tall, transparent background)
 - `woh-heart-classic` : Classic heart example
 - `woh-heart-double-sided` : two hearts showing side 1 and side 2
-- `woh-heart-family`, `woh-heart-love`, `woh-heart-memory` : the three Dedication hearts (firs, rings, dove)
+- `woh-heart-family`, `woh-heart-love`, `woh-heart-memory` : the three Dedication hearts (family holding hands, rings, dove)
 - `woh-heart-blank` : empty heart for the live message preview
-- `emblems/` : white emblems for the live preview. Use `woh-emblem-ring-A.svg` (love), `woh-emblem-dove-A.svg` (in memory of) and `woh-emblem-pine-D.svg` (family). Put the family emblem file name in one config value, because we may switch it to `woh-emblem-house-A.svg`.
+- `emblems/` : white emblems for the live preview. Use `woh-emblem-ring-A.svg` (love), `woh-emblem-dove-A.svg` (in memory of) and `woh-emblem-dolls-A.svg` (family). Put the family emblem file name in one config value, so it's easy to change later.
 - `woh-wordmark` : "Walk of Hearts / Independence, Oregon" lockup as an image (for places where live fonts aren't practical)
 - `woh-share-image.png` : 1200x630 link preview image
 

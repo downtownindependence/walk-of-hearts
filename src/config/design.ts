@@ -11,20 +11,17 @@ import type { Emblem } from './hearts';
 export const EMBLEM_STYLE: 'A' | 'B' | 'C' = 'A';
 
 /**
- * Which family emblem to use: 'pine-D' (the firs, Sydney's pick on Dec 4,
- * 2026) or 'house-A' (the designer's other finalist). Changing this one
- * value swaps the family emblem and the family example heart together.
+ * Which family emblem file to use: 'dolls-A', the paper dolls (two grown-ups
+ * and a kid holding hands), chosen Dec 4, 2026. To change it later, copy the
+ * new emblem into public/images/hearts/emblems (white) and emblems/black,
+ * put its name here, add its spot to EMBLEM_PLACEMENT below, and replace
+ * woh-heart-family with the designer's matching example heart.
  */
-export const FAMILY_EMBLEM: 'pine-D' | 'house-A' = 'pine-D';
-
-const FAMILY_HEART_IMAGE = {
-  'pine-D': '/images/hearts/woh-heart-family-firs',
-  'house-A': '/images/hearts/woh-heart-family',
-} as const;
+export const FAMILY_EMBLEM = 'dolls-A';
 
 /** Artwork file for each emblem. */
 const EMBLEM_FILES: Record<Emblem, string> = {
-  'Firs (for family)': FAMILY_EMBLEM,
+  'Paper dolls (for family)': FAMILY_EMBLEM,
   'Rings (for love)': `ring-${EMBLEM_STYLE}`,
   'Dove (in memory)': `dove-${EMBLEM_STYLE}`,
 };
@@ -36,8 +33,7 @@ const EMBLEM_FILES: Record<Emblem, string> = {
  * left to right at 49%, like the examples.
  */
 const EMBLEM_PLACEMENT: Record<string, { top: number; width: number }> = {
-  'pine-D': { top: 75.5, width: 15 },
-  'house-A': { top: 75.4, width: 11.4 },
+  'dolls-A': { top: 75.2, width: 14.9 },
   'ring-A': { top: 76.1, width: 12.4 },
   'dove-A': { top: 74.2, width: 14.1 },
 };
@@ -68,7 +64,7 @@ export const IMAGES = {
   lamppost: '/images/hearts/woh-lamppost',
   heartClassic: '/images/hearts/woh-heart-classic',
   heartDoubleSided: '/images/hearts/woh-heart-double-sided',
-  heartFamily: FAMILY_HEART_IMAGE[FAMILY_EMBLEM],
+  heartFamily: '/images/hearts/woh-heart-family',
   heartLove: '/images/hearts/woh-heart-love',
   heartMemory: '/images/hearts/woh-heart-memory',
   heartBlank: '/images/hearts/woh-heart-blank',

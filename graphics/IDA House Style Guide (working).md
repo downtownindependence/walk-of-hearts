@@ -28,7 +28,7 @@ Running list of design decisions. Started December 2026 with Walk of Hearts. Thi
 ## Walk of Hearts
 - The real heart is the hero. Every graphic shows the actual deep red heart with white script lettering, hanging on an Independence lamppost. No cartoon hearts, no stock photos.
 - Wordmark: "Walk of Hearts" in Kaushan Script, Heart Red, over "INDEPENDENCE, OREGON" in League Gothic.
-- Dedication emblems: white, single color, at the bottom point of the heart. The message looks exactly like a Classic heart; the emblem never changes it. Dedications are Family, Love and In Memory Of (Pet was dropped Dec 2026). Chosen set: Bold. Love = ring-A, In Memory Of = dove-A, Family = pine-D, the three firs on a hill (in use; Cindy to confirm, house-A is the backup). No paw anywhere.
+- Dedication emblems: white, single color, at the bottom point of the heart. The message looks exactly like a Classic heart; the emblem never changes it. Dedications are Family, Love and In Memory Of (Pet was dropped Dec 2026). Chosen set: Bold. Love = ring-A, In Memory Of = dove-A, Family = dolls-A, two grown-ups and a kid holding hands (chosen Dec 4, 2026). Figures stay gender-neutral: no dresses or gendered details. Printer files and placement guide are in graphics/printer-emblems. No paw anywhere.
 - Example graphics use the rings (or dove) for dedication hearts; the family emblem appears only on the Family Dedication heart.
 - Messages: all lines on a heart are the same size. If a line is too long, the whole message shrinks together.
 - Print formats: 11x17 poster with QR, plus a 5.5x8.5 counter card (prints 2-up on letter, fits half-letter acrylic stands).

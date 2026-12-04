@@ -46,7 +46,7 @@ export const ALLOWED_DESCRIPTION =
 
 /** Emblems for Dedication hearts. Exact text, matching the Zeffy answers. */
 export const EMBLEMS = [
-  'Firs (for family)',
+  'Paper dolls (for family)',
   'Rings (for love)',
   'Dove (in memory)',
 ] as const;

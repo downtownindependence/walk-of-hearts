@@ -46,7 +46,7 @@ Read this file first in every session. See README.md for where things live.
   - Main hero button "GET YOUR HEART" scrolls to the planner; a small link goes straight to Zeffy. The phone sticky bar also goes to the planner and hides while the planner is on screen.
   - Google title and description stay as in her brief (fixed in src/pages/index.astro). Facebook/text previews use the designer's wording (CMS "Link preview wording") and woh-share-image.png.
   - Email signup is based on Hop & Heritage's function (functions/api/subscribe.js), but it's ONE general signup with no choices: everyone gets all IDA emails. Tag "Walk of Hearts" only, Connection "Community Member" when empty, EventOnly never touched (Sydney, Dec 3, 2026: Walk of Hearts buyers are locals, unlike the festival crowd). The EmailOctopus list also has older tags "Walk of Hearts (All Time)", "Walk of Hearts 2026" and "Walk of Hearts 2027"; Sydney chose plain "Walk of Hearts". The holiday site never had EmailOctopus code.
-- Preview: blank heart image, Kaushan white caps rotated -9deg, all lines shrink together, emblem at 78% down / 17% wide, Side 1 / Side 2 switch.
+- Preview: blank heart image, Kaushan white caps rotated -9deg, all lines shrink together, emblem placed per EMBLEM_PLACEMENT, Side 1 / Side 2 switch.
 - Display wording "Beginning of February" (Sydney, Dec 4, 2026; replaces "all February").
 
 ## Waiting on Sydney
@@ -54,9 +54,9 @@ Read this file first in every session. See README.md for where things live.
 - Confirm contact email (info@downtownindependence.com for now) and footer links.
 - Pickup details, refund policy, hearts left.
 - Optional real photo for "Why it matters".
-- Family emblem replaced Pet (Sydney picked the firs, pine-D, Dec 4, 2026). Done in code: emblem "Firs (for family)" in hearts.ts, pine-D SVGs, example heart woh-heart-family-firs, caption "For family" (CMS field familyCaption). Still to do outside code: rename the emblem answer in Zeffy to exactly "Firs (for family)". The family emblem file is one value, FAMILY_EMBLEM in src/config/design.ts ('pine-D' or 'house-A'); it also picks the family example heart.
-- Emblem placement on the preview copies the designer's own example hearts (EMBLEM_PLACEMENT in design.ts), not the note's "17% wide at 78%", which pushed the wide firs off the heart (Dec 4, 2026).
-- Designer's update 2 (Dec 4) also asked for house-A, a stop before renaming "pet" in the order flow, and caps kept in validation. Sydney's own decisions (firs, print as typed) take priority. The new share image still says "all February".
+- Family emblem replaced Pet. Final pick (Sydney, Dec 4, 2026): the paper dolls, dolls-A, two grown-ups and a kid holding hands (earlier picks, firs and house, are retired). Emblem name "Paper dolls (for family)" in hearts.ts, white and black dolls-A SVGs in public/images/hearts/emblems, example heart woh-heart-family, caption "For family" (CMS field familyCaption). FAMILY_EMBLEM in src/config/design.ts names the file. Printer files and placement guide: graphics/printer-emblems. Still to do outside code: the emblem answer in Zeffy must read exactly "Paper dolls (for family)".
+- Emblem placement on the preview copies the designer's own example hearts (EMBLEM_PLACEMENT in design.ts: center percent down, width percent), not the note's "17% wide at 78%", which pushed a wide emblem off the heart (Dec 4, 2026).
+- Designer's update 2 (Dec 4) asked for a stop before renaming "pet" in the order flow and caps kept in validation. Sydney's own decisions (print as typed) take priority.
 - Share image needs a new export without "all February".
 
 ## Phase 2: order checker at /checker (before Jan 4, 2027)
