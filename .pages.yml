@@ -255,18 +255,10 @@ content:
       - name: emailSignup
         label: Email signup wording
         type: object
-        description: The signup in the green footer. Signups go to IDA's EmailOctopus list, tagged "Walk of Hearts".
+        description: The signup in the green footer. Everyone who signs up gets all of IDA's emails, tagged "Walk of Hearts" in EmailOctopus.
         fields:
           - { name: heading, label: Heading, type: string, required: true }
           - { name: text, label: Text, type: text, required: true }
-          - name: eventOnlyLabel
-            label: Choice 1 (Walk of Hearts only)
-            type: string
-            required: true
-          - name: everythingLabel
-            label: Choice 2 (Walk of Hearts and the monthly newsletter)
-            type: string
-            required: true
           - name: thanks
             label: Thank-you message
             type: string

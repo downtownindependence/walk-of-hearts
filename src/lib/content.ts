@@ -97,8 +97,6 @@ const pageSchema = z.object({
   emailSignup: z.object({
     heading: requiredText,
     text: requiredText,
-    eventOnlyLabel: requiredText,
-    everythingLabel: requiredText,
     thanks: requiredText,
   }),
   share: z.object({ title: requiredText, description: requiredText }),

@@ -74,15 +74,13 @@ price: Zeffy first, then Pages CMS, then `src/config/hearts.ts`.
 ## Email signup
 
 The footer signup posts to `/api/subscribe`, a Cloudflare Pages Function
-copied from the Hop & Heritage site. It tags people "Walk of Hearts" and
-"Walk of Hearts 2027", and never takes anyone off IDA's monthly newsletter.
-It needs, once:
-
-1. In EmailOctopus, a choice named exactly `Walk of Hearts` on the list's
-   EventOnly field.
-2. In Cloudflare Pages (this project > Settings > Environment variables,
-   Production and Preview): `EMAILOCTOPUS_API_KEY` and
-   `EMAILOCTOPUS_LIST_ID`, the same values Hop & Heritage uses.
+based on the Hop & Heritage site's. It is one general signup: everyone gets
+all of IDA's emails. It tags people "Walk of Hearts", sets Connection to
+"Community Member" when that's empty, and never touches EventOnly.
+It needs, once, in Cloudflare Pages (this project > Settings > Variables and
+Secrets, Production and Preview): `EMAILOCTOPUS_API_KEY` and
+`EMAILOCTOPUS_LIST_ID`, the same values Hop & Heritage uses. Cloudflare keeps
+these per project, so they must be added here too.
 
 It only works on the live site or a Cloudflare preview, not with
 `npm run dev`.

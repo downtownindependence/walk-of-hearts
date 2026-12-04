@@ -32,12 +32,12 @@ Read this file first in every session. See README.md for where things live.
   - H1 combines both: script "Walk of Hearts" plus "Independence, Oregon · February 2027" inside one H1.
   - Main hero button "GET YOUR HEART" scrolls to the planner; a small link goes straight to Zeffy. The phone sticky bar also goes to the planner and hides while the planner is on screen.
   - Google title and description stay as in her brief (fixed in src/pages/index.astro). Facebook/text previews use the designer's wording (CMS "Link preview wording") and woh-share-image.png.
-  - Email signup reuses Hop & Heritage's built-in form: functions/api/subscribe.js, tags "Walk of Hearts" and "Walk of Hearts 2027", EventOnly value "Walk of Hearts". The holiday site never had EmailOctopus code.
+  - Email signup is based on Hop & Heritage's function (functions/api/subscribe.js), but it's ONE general signup with no choices: everyone gets all IDA emails. Tag "Walk of Hearts" only, Connection "Community Member" when empty, EventOnly never touched (Sydney, Dec 3, 2026: Walk of Hearts buyers are locals, unlike the festival crowd). The EmailOctopus list also has older tags "Walk of Hearts (All Time)", "Walk of Hearts 2026" and "Walk of Hearts 2027"; Sydney chose plain "Walk of Hearts". The holiday site never had EmailOctopus code.
 - Preview: blank heart image, Kaushan white caps rotated -9deg, all lines shrink together, emblem at 78% down / 17% wide, Side 1 / Side 2 switch.
 - Display dates set to Feb 1 to 28, 2027 (style guide: hearts hang all February).
 
 ## Waiting on Sydney
-- EmailOctopus: add a "Walk of Hearts" choice to the list's EventOnly field, and put EMAILOCTOPUS_API_KEY and EMAILOCTOPUS_LIST_ID in the Cloudflare Pages project's environment variables (same values as Hop & Heritage). Sydney does this herself; never handle the key.
+- EmailOctopus: put EMAILOCTOPUS_API_KEY and EMAILOCTOPUS_LIST_ID in the walk-of-hearts Cloudflare Pages project's variables (same values as Hop & Heritage; Cloudflare doesn't share them between projects). Sydney does this herself; never handle the key. Then test one real signup.
 - Confirm contact email (info@downtownindependence.com for now) and footer links.
 - Pickup details, refund policy, hearts left.
 - Optional real photo for "Why it matters".

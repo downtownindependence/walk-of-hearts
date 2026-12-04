@@ -7,8 +7,9 @@
  * site. The wording comes from Pages CMS ("Page text" > "Email signup
  * wording").
  *
- * No choice is pre-selected on purpose: people pick whether they want only
- * Walk of Hearts news or IDA's monthly newsletter too.
+ * One general signup, no choices: everyone who signs up gets all of IDA's
+ * emails (Sydney's call, Dec 3, 2026). Walk of Hearts buyers are mostly
+ * locals, unlike the Hop & Heritage festival crowd.
  *
  * Works only on the live site or a Cloudflare preview. Running the site on
  * a computer (astro dev) shows the form, but sending it fails. That's
@@ -46,18 +47,6 @@ const { emailSignup } = page;
       <input id="su-website" name="website" type="text" tabindex="-1" autocomplete="off" />
     </div>
 
-    <fieldset class="signup__choices">
-      <legend class="field-label">What would you like to hear about?</legend>
-      <label class="signup__choice">
-        <input type="radio" name="choice" value="woh_only" required />
-        <span>{emailSignup.eventOnlyLabel}</span>
-      </label>
-      <label class="signup__choice">
-        <input type="radio" name="choice" value="ida_all" />
-        <span>{emailSignup.everythingLabel}</span>
-      </label>
-    </fieldset>
-
     <button class="button signup__button" type="submit">Sign up</button>
     <p class="signup__status" role="status" data-signup-status></p>
   </form>
@@ -76,12 +65,10 @@ const { emailSignup } = page;
       const data = new FormData(form);
       const firstName = String(data.get('firstName') ?? '').trim();
       const email = String(data.get('email') ?? '').trim();
-      const choice = data.get('choice');
 
       // Plain-language checks before sending.
       if (!firstName) return say('Please add your first name.', 'su-first');
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return say('Please enter a valid email address.', 'su-email');
-      if (!choice) return say("Please choose what you'd like to hear about.");
 
       button.disabled = true;
       status.textContent = 'Signing you up...';
@@ -143,37 +130,6 @@ const { emailSignup } = page;
     width: 1px;
     height: 1px;
     overflow: hidden;
-  }
-
-  .signup__choices {
-    border: 0;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    gap: var(--space-2);
-  }
-
-  .signup__choice {
-    display: flex;
-    align-items: flex-start;
-    gap: var(--space-3);
-    padding: var(--space-3);
-    border: 2px solid currentColor;
-    border-radius: var(--radius);
-    cursor: pointer;
-  }
-
-  .signup__choice input {
-    width: 1.25rem;
-    height: 1.25rem;
-    margin-top: 0.15rem;
-    flex: none;
-    accent-color: var(--color-accent);
-  }
-
-  .signup__choice:has(input:focus-visible) {
-    outline: 3px solid currentColor;
-    outline-offset: 2px;
   }
 
   .signup__button {

@@ -2,49 +2,40 @@
   CLOUDFLARE PAGES FUNCTION: /api/subscribe
 
   The one way this site adds someone to IDA's EmailOctopus list. The email
-  signup in the footer posts here. Copied from the Hop & Heritage site
-  (hop-and-heritage-website, functions/api/subscribe.js) and changed only
-  where Walk of Hearts differs: the tags, the EventOnly value, and no
+  signup in the footer posts here. Based on the Hop & Heritage site's
+  function (hop-and-heritage-website, functions/api/subscribe.js), with no
   Turnstile check (a hidden honeypot field catches bots).
 
-  WHY A LOOKUP FIRST
-  A blind create-or-update would mark people who already get IDA's monthly
-  newsletter as event-only, which quietly drops them from general sends.
-  So we read the contact first and branch.
+  Unlike Hop & Heritage, this is one general signup with no choices:
+  everyone who signs up here gets all of IDA's emails (Sydney's call,
+  Dec 3, 2026). The EventOnly field is never touched.
 
   THE RULES, IN PLAIN ENGLISH
     New contact
       - subscribed, with the name they gave
-      - tagged "Walk of Hearts" and "Walk of Hearts 2027"
-      - chose Walk of Hearts only -> EventOnly gets "Walk of Hearts"
-      - chose everything          -> EventOnly left empty, Connection set
-                                     to "Community Member"
+      - tagged "Walk of Hearts"
+      - Connection set to "Community Member"
     Existing contact
-      - both tags added, never removed
-      - chose Walk of Hearts only -> EventOnly is NOT touched. Someone
-                                     already on the monthly newsletter must
-                                     not be demoted by signing up here.
-      - chose everything          -> EventOnly cleared, because they have
-                                     now asked for everything
+      - tag added, never removed
+      - Connection set to "Community Member" only if it is empty, so a
+        business or sponsor keeps their own Connection
       - names filled only when blank, never overwritten
       - unsubscribed contacts are resubscribed, since they just opted in
+      - EventOnly left exactly as it is
 
   BEFORE THIS WORKS
-    1. In EmailOctopus, the list's EventOnly field needs a choice named
-       exactly "Walk of Hearts" (next to "Hop and Heritage").
-    2. In Cloudflare Pages > walk-of-hearts > Settings > Environment
-       variables, add for Production and Preview:
-         - EMAILOCTOPUS_API_KEY   full key starting with "eo_"
-         - EMAILOCTOPUS_LIST_ID   ID of IDA's list (same as Hop & Heritage)
+    In Cloudflare Pages > walk-of-hearts > Settings > Variables and Secrets,
+    for Production and Preview:
+      - EMAILOCTOPUS_API_KEY   full key starting with "eo_"
+      - EMAILOCTOPUS_LIST_ID   ID of IDA's list (same as Hop & Heritage)
+    Cloudflare keeps these per project, so Hop & Heritage's copies don't
+    carry over.
 
   Local `astro dev` does NOT run this function. The form only works on a
   Cloudflare preview or the live site.
 */
 
-const PROGRAM_TAG = "Walk of Hearts";
-const YEAR_TAG = "Walk of Hearts 2027";
-const EVENT_ONLY_FIELD = "EventOnly";
-const EVENT_ONLY_VALUE = "Walk of Hearts";
+const TAG = "Walk of Hearts";
 const CONNECTION_FIELD = "Connection";
 const DEFAULT_CONNECTION = "Community Member";
 
@@ -74,14 +65,10 @@ export async function onRequestPost(context) {
   const email = String(body.email || "").trim().toLowerCase();
   const firstName = String(body.firstName || "").trim();
   const lastName = String(body.lastName || "").trim();
-  const choice = String(body.choice || "").trim();
 
   if (!firstName) return json({ error: "Please add your first name." }, 400);
   if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     return json({ error: "Please enter a valid email address." }, 400);
-  }
-  if (choice !== "woh_only" && choice !== "ida_all") {
-    return json({ error: "Please choose what you'd like to hear about." }, 400);
   }
 
   const eo = emailOctopus(env);
@@ -89,13 +76,13 @@ export async function onRequestPost(context) {
   try {
     const existing = await eo.getContact(email);
     if (existing) {
-      await updateExisting(eo, existing, { firstName, lastName, choice });
+      await updateExisting(eo, existing, { firstName, lastName });
     } else {
-      const created = await createNew(eo, { email, firstName, lastName, choice });
+      const created = await createNew(eo, { email, firstName, lastName });
       // Someone else signed up with this email at the same moment.
       if (!created) {
         const raced = await eo.getContact(email);
-        if (raced) await updateExisting(eo, raced, { firstName, lastName, choice });
+        if (raced) await updateExisting(eo, raced, { firstName, lastName });
       }
     }
     return json({ ok: true });
@@ -105,38 +92,27 @@ export async function onRequestPost(context) {
   }
 }
 
-async function createNew(eo, { email, firstName, lastName, choice }) {
-  const fields = { FirstName: firstName };
+async function createNew(eo, { email, firstName, lastName }) {
+  const fields = { FirstName: firstName, [CONNECTION_FIELD]: [DEFAULT_CONNECTION] };
   if (lastName) fields.LastName = lastName;
-
-  if (choice === "woh_only") {
-    fields[EVENT_ONLY_FIELD] = [EVENT_ONLY_VALUE];
-  } else {
-    fields[CONNECTION_FIELD] = [DEFAULT_CONNECTION];
-  }
 
   return eo.createContact({
     email_address: email,
     fields,
-    tags: [PROGRAM_TAG, YEAR_TAG],
+    tags: [TAG],
     status: "subscribed",
   });
 }
 
-async function updateExisting(eo, contact, { firstName, lastName, choice }) {
+async function updateExisting(eo, contact, { firstName, lastName }) {
   const current = contact.fields || {};
-  const payload = { tags: { [PROGRAM_TAG]: true, [YEAR_TAG]: true } };
+  const payload = { tags: { [TAG]: true } };
   const fields = {};
 
   if (!String(current.FirstName || "").trim() && firstName) fields.FirstName = firstName;
   if (!String(current.LastName || "").trim() && lastName) fields.LastName = lastName;
 
-  if (choice === "ida_all") {
-    // Opted into everything, so the event-only restriction goes.
-    if (asArray(current[EVENT_ONLY_FIELD]).length) fields[EVENT_ONLY_FIELD] = [];
-    if (!asArray(current[CONNECTION_FIELD]).length) fields[CONNECTION_FIELD] = [DEFAULT_CONNECTION];
-  }
-  // woh_only deliberately does nothing to EventOnly or Connection.
+  if (!asArray(current[CONNECTION_FIELD]).length) fields[CONNECTION_FIELD] = [DEFAULT_CONNECTION];
 
   if (Object.keys(fields).length) payload.fields = fields;
   if (String(contact.status || "").toLowerCase() === "unsubscribed") {
