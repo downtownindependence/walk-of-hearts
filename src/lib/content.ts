@@ -79,7 +79,7 @@ const pageSchema = z.object({
   howItWorks: z.array(titledText).min(1),
   classicCard: titledText.extend({ doubleCaption: requiredText }),
   dedicationCard: titledText.extend({
-    petCaption: requiredText,
+    familyCaption: requiredText,
     loveCaption: requiredText,
     memoryCaption: requiredText,
   }),

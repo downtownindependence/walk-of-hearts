@@ -54,7 +54,7 @@ Read this file first in every session. See README.md for where things live.
 - Confirm contact email (info@downtownindependence.com for now) and footer links.
 - Pickup details, refund policy, hearts left.
 - Optional real photo for "Why it matters".
-- Family emblem replaces Pet: waiting on the pick between the designer's two finalists (house-A or pine-D, graphics/family-finalists). Then swap the emblem name in hearts.ts AND Zeffy, the emblem SVGs, the example heart, the pet caption, the hero lamppost and share image (both show a paw heart).
+- Family emblem replaced Pet (Sydney picked the firs, pine-D, Dec 4, 2026). Done in code: emblem "Firs (for family)" in hearts.ts, pine-D SVGs, example heart woh-heart-family-firs, caption "For family" (CMS field familyCaption). Still to do outside code: rename the emblem answer in Zeffy to exactly "Firs (for family)", and the designer's hero lamppost and share image still show a paw heart.
 - Share image needs a new export without "all February".
 
 ## Phase 2: order checker at /checker (before Jan 4, 2027)

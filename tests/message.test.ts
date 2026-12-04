@@ -198,7 +198,7 @@ describe('whole hearts', () => {
     const ok = checkHeart({
       sides: 2,
       dedication: true,
-      side1: { lines: ['MAX'], emblem: 'Paw print (for a pet)' },
+      side1: { lines: ['MAX'], emblem: 'Firs (for family)' },
       side2: { lines: ['GOOD', 'BOY'], emblem: 'No emblem on this side' },
     });
     expect(ok.issues).toEqual([]);

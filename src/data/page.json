@@ -30,8 +30,8 @@
   },
   "dedicationCard": {
     "title": "Dedication Heart",
-    "text": "Add an emblem at the bottom of your heart: a paw, a pair of rings, or a dove. Choose one per side.",
-    "petCaption": "For a pet",
+    "text": "Add an emblem at the bottom of your heart: fir trees, a pair of rings, or a dove. Choose one per side.",
+    "familyCaption": "For family",
     "loveCaption": "For love",
     "memoryCaption": "In memory of"
   },
